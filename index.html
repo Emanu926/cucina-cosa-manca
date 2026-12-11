@@ -331,9 +331,26 @@
     stato.chiusi = d.open ? stato.chiusi.filter(x => x !== rep) : Array.from(new Set(stato.chiusi.concat(rep)));
     salva('stato', stato);
   }, true);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') carica(); });
+  // l'app si aggiorna da sola: se su GitHub c'e' una versione piu' nuova di questa pagina, si ricarica (una volta)
+  const VERSIONE = '4';
+  async function controllaVersione() {
+    try {
+      const r = await fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const v = (await r.text()).trim();
+      if (v && v !== VERSIONE && sessionStorage.getItem('ricaricata') !== v) {
+        sessionStorage.setItem('ricaricata', v);
+        if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+        location.reload();
+      }
+    } catch (e) { /* senza segnale: si resta su questa versione */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { controllaVersione(); carica(); } });
 
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').then(reg => reg.update()).catch(() => {});
+  }
+  controllaVersione();
   carica();
 })();
 </script>

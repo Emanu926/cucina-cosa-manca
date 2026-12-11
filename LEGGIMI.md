@@ -47,3 +47,6 @@ attenzione quando si fa la spesa.
 
 ## 11/12/2026 - cambiato su richiesta di Emanuele
 Le cose prese NON si spostano più in fondo (restano al loro posto, grigie e barrate). Toccando qualunque punto di una riga si apre il pop-up dell'ingrediente: per quali piatti serve e cos'altro manca per ciascuno, con i pulsanti «Presa ✓» / «Togli la spunta», «Non mi interessa» / «Rimetti in lista», «Chiudi». Tolta la × dalla riga. Il pop-up del piatto resta nella vista «Piatto per piatto».
+
+## Aggiornamenti dell'app sul telefono (11/12/2026)
+GitHub Pages fa tenere ai telefoni la copia per 10 minuti: per questo la pagina controlla `versione.txt` (mai in cache) e, se il numero è diverso da `VERSIONE` in index.html, svuota le copie e si ricarica. **A ogni modifica dell'app: aumentare insieme `VERSIONE` in index.html, `versione.txt` e `CACHE` in sw.js.** I soli dati (dati.json) non ne hanno bisogno.
