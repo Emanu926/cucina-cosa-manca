@@ -15,6 +15,9 @@ attenzione quando si fa la spesa.
 - Tocco sul cerchio = preso (le spunte si azzerano da sole quando arrivano dati nuovi); × = nascondi (si
   ripristina dal riquadro "Nascosti" in fondo). Tutto resta salvato sul telefono.
 - Funziona anche senza segnale (mostra l'ultima copia).
+- **Accanto a ogni piatto (11/12/2026, chiesto da Emanuele):** ✓ verde = basta questa cosa per farlo; «+N» arancione =
+  mancano altre N cose. Toccando il piatto si apre una finestrella con tutto ciò che manca per quel piatto, da spuntare
+  (anche «Spunta tutto»). I segni tengono conto di quello che si è già spuntato.
 
 ## Come si aggiorna
 - `Cucina\app_mancanti.py` calcola i dati (stesso confronto ricette/dispensa della Lista della spesa, `mancanti.py`)
