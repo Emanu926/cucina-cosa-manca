@@ -53,3 +53,6 @@ GitHub Pages fa tenere ai telefoni la copia per 10 minuti: per questo la pagina 
 
 ## Versione 6 (11/12/2026)
 Tolto «Non mi interessa» (Emanuele: le cose che non interessano semplicemente non si spuntano). Pulsante verde in basso «Manda o salva le spuntate (N)»: apre il menu Condividi del telefono (WhatsApp, Note, Mail, File...) con l'elenco delle cose spuntate divise per reparto, ognuna con i piatti a cui serve. Senza menu Condividi: copia negli appunti.
+
+## Versione 7 (11/12/2026)
+Il pulsante verde ora dice «Vedi le spuntate (N)» e apre una PAGINA di riepilogo (richiesta di Emanuele: vederle prima di mandarle): elenco per reparto con i piatti, pulsante «← Torna alla lista» in alto, e in basso il pulsante verde «Manda o salva» (menu Condividi del telefono).
