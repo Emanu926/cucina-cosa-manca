@@ -44,3 +44,6 @@ attenzione quando si fa la spesa.
   2. **Portatile** (git e account GitHub già pronti per le app vacanze): copiare la cartella da Drive e
      pubblicarla da lì. Però l'aggiornamento automatico funzionerebbe solo dal PC dove c'è il repository.
 - Dopo la pubblicazione: su iPhone, Safari → indirizzo → Condividi → "Aggiungi a schermata Home".
+
+## 12/12/2026 - cambiato su richiesta di Emanuele
+Le cose prese NON si spostano più in fondo (restano al loro posto, grigie e barrate). Toccando qualunque punto di una riga si apre il pop-up dell'ingrediente: per quali piatti serve e cos'altro manca per ciascuno, con i pulsanti «Presa ✓» / «Togli la spunta», «Non mi interessa» / «Rimetti in lista», «Chiudi». Tolta la × dalla riga. Il pop-up del piatto resta nella vista «Piatto per piatto».

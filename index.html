@@ -153,15 +153,35 @@
   function voce(a) {
     const preso = presi.chiavi.includes(a.k);
     const casa = a.piatti.filter(p => p.casa).length;
-    return '<li class="' + (preso ? 'preso ' : '') + (a.lieve ? 'lieve' : '') + '" data-k="' + esc(a.k) + '">' +
+    // tutta la riga apre il pop-up dell'ingrediente (12/12/2026: niente si sposta piu', niente × nella riga)
+    return '<li class="' + (preso ? 'preso ' : '') + (a.lieve ? 'lieve' : '') + '" data-art="' + esc(a.k) + '">' +
       '<span class="spunta">' + (preso ? '✓' : '') + '</span>' +
       '<div class="corpo"><div class="cosa">' + esc(a.nome) + (a.piatti.length > 1 ? '<span class="n">' + a.piatti.length + ' piatti</span>' : '') + '</div>' +
       '<div class="serve">' + a.piatti.map(p => {
         const altri = ancora(p.t, a.k).length;
-        return '<span class="p ' + (p.casa ? 'casa' : 'nuova') + '" data-piatto="' + esc(p.t) + '">' + esc(p.t) +
+        return '<span class="p ' + (p.casa ? 'casa' : 'nuova') + '">' + esc(p.t) +
                (altri ? '<b class="piu">+' + altri + '</b>' : '<b class="ok">✓</b>') + '</span>';
-      }).join('') + '</div></div>' +
-      '<button class="nascondi" data-nascondi="' + esc(a.k) + '" aria-label="Nascondi">×</button></li>';
+      }).join('') + '</div></div></li>';
+  }
+
+  const nomeDi = k => { const a = dati.articoli.find(x => x.k === k); return a ? a.nome.toLowerCase() : k; };
+
+  function htmlArticolo(k) {
+    const a = dati.articoli.find(x => x.k === k);
+    if (!a) return null;
+    const preso = presi.chiavi.includes(k), nascosto = nascosti.includes(k);
+    const piatti = a.piatti.filter(p => p.casa || stato.nuove);
+    return '<h2>' + esc(a.nome) + (preso ? ' ✓' : '') + '</h2><div class="tip">' + esc(a.reparto) + (a.lieve ? ' · non indispensabile, si fa anche senza' : '') + '</div>' +
+      '<div class="titolo-sez" style="margin-top:4px">Serve per</div>' +
+      piatti.map(p => {
+        const altri = ancora(p.t, k);
+        return '<div class="piatto ' + (p.casa ? 'casa' : 'nuova') + '"><div class="t">' + esc(p.t) + '</div>' +
+          (altri.length ? '<div class="m">Manca anche: ' + esc(altri.map(nomeDi).join(', ')) + '</div>'
+                        : '<div class="m" style="color:var(--nuova)">✓ Con questa lo fai</div>') + '</div>';
+      }).join('') +
+      '<div class="bott">' + (preso ? '<button id="tog-spunta">Togli la spunta</button>' : '<button class="prim" id="presa">Presa ✓</button>') +
+      (nascosto ? '<button id="rimetti">Rimetti in lista</button>' : '<button id="nascondi">Non mi interessa</button>') +
+      '</div><div class="bott"><button id="chiudi">Chiudi</button></div>';
   }
 
   // per il piatto t: cosa manca ancora oltre a "tranne" (le cose gia' spuntate come prese non contano)
@@ -170,10 +190,19 @@
     return p && p.k ? p.k.filter(k => k !== tranne && !presi.chiavi.includes(k)) : [];
   }
 
-  let foglio = null; // titolo del piatto aperto nella finestrella
+  let foglio = null; // pop-up aperto: { art: chiave } oppure { piatto: titolo }
   function disegnaFoglio() {
     const vecchio = document.getElementById('velo'); if (vecchio) vecchio.remove();
-    const p = foglio && dati.piatti.find(x => x.t === foglio);
+    if (foglio && foglio.art) {
+      const h = htmlArticolo(foglio.art);
+      if (!h) { foglio = null; return; }
+      const v = document.createElement('div');
+      v.className = 'velo'; v.id = 'velo';
+      v.innerHTML = '<div class="foglio" role="dialog"><div class="maniglia"></div>' + h + '</div>';
+      document.body.appendChild(v);
+      return;
+    }
+    const p = foglio && dati.piatti.find(x => x.t === foglio.piatto);
     if (!p) { foglio = null; return; }
     const voci = (p.k || []).map(k => dati.articoli.find(a => a.k === k)).filter(Boolean);
     const restano = voci.filter(a => !presi.chiavi.includes(a.k)).length;
@@ -194,11 +223,11 @@
   }
 
   const LEGENDA = '<p class="intro leg">Accanto a ogni piatto: <b class="ok">✓</b> basta questa cosa per farlo · ' +
-                  '<b class="piu">+2</b> mancano altre 2 cose. Tocca il piatto per vederle.</p>';
+                  '<b class="piu">+2</b> mancano altre 2 cose. Tocca la riga per vedere tutto.</p>';
 
+  // ordine fisso: le cose prese restano al loro posto (12/12/2026)
   function ordina(lista) {
-    return lista.slice().sort((x, y) => (presi.chiavi.includes(x.k) - presi.chiavi.includes(y.k)) || (x.lieve - y.lieve) ||
-                                       x.nome.localeCompare(y.nome, 'it'));
+    return lista.slice().sort((x, y) => (x.lieve - y.lieve) || x.nome.localeCompare(y.nome, 'it'));
   }
 
   function chips() {
@@ -216,7 +245,7 @@
 
   function vistaReparti(tutti) {
     const lista = tutti.filter(a => !nascosti.includes(a.k));
-    let out = '<p class="intro">Non è la lista della spesa: sono le cose che mancano in casa per fare i piatti. Tocca il cerchio quando la prendi, la × per nasconderla.</p>' + LEGENDA;
+    let out = '<p class="intro">Non è la lista della spesa: sono le cose che mancano in casa per fare i piatti. Tocca una riga per vedere a cosa serve e segnarla come presa.</p>' + LEGENDA;
     for (const rep of dati.reparti) {
       const qui = ordina(lista.filter(a => a.reparto === rep));
       if (!qui.length) continue;
@@ -233,8 +262,7 @@
 
   function vistaImportanti(tutti) {
     const lista = tutti.filter(a => !nascosti.includes(a.k) && a.reparto !== 'Non si comprano' && !a.lieve)
-      .sort((x, y) => (presi.chiavi.includes(x.k) - presi.chiavi.includes(y.k)) || (y.piatti.length - x.piatti.length) ||
-                      x.nome.localeCompare(y.nome, 'it'));
+      .sort((x, y) => (y.piatti.length - x.piatti.length) || x.nome.localeCompare(y.nome, 'it'));
     return '<p class="intro">In cima le cose che sbloccano più piatti: sono quelle a cui fare più attenzione.</p>' + LEGENDA +
       '<div class="reparto"><ul class="voci">' + lista.map(voce).join('') + '</ul></div>' + bloccoNascosti(tutti);
   }
@@ -270,17 +298,25 @@
     const t = e.target;
     if (t.id === 'velo' || t.id === 'chiudi') { foglio = null; disegnaFoglio(); return; }
     if (t.id === 'tutto') {
-      const p = dati.piatti.find(x => x.t === foglio);
+      const p = foglio && dati.piatti.find(x => x.t === foglio.piatto);
       if (p) { presi.chiavi = Array.from(new Set(presi.chiavi.concat(p.k || []))); salva('presi', presi); disegna(); }
       return;
     }
+    // pulsanti del pop-up dell'ingrediente
+    if (foglio && foglio.art) {
+      const k = foglio.art;
+      if (t.id === 'presa') { presi.chiavi = presi.chiavi.concat(k); salva('presi', presi); foglio = null; disegna(); return; }
+      if (t.id === 'tog-spunta') { presi.chiavi = presi.chiavi.filter(x => x !== k); salva('presi', presi); foglio = null; disegna(); return; }
+      if (t.id === 'nascondi') { nascosti.push(k); salva('nascosti', nascosti); foglio = null; disegna(); return; }
+      if (t.id === 'rimetti') { nascosti = nascosti.filter(x => x !== k); salva('nascosti', nascosti); foglio = null; disegna(); return; }
+    }
+    const ar = t.closest('[data-art]');
+    if (ar && !t.closest('.foglio')) { foglio = { art: ar.dataset.art }; disegnaFoglio(); return; }
     const pt = t.closest('[data-piatto]');
-    if (pt) { e.stopPropagation(); foglio = pt.dataset.piatto; disegnaFoglio(); return; }
-    const n = t.closest('[data-nascondi]');
-    if (n) { e.stopPropagation(); nascosti.push(n.dataset.nascondi); salva('nascosti', nascosti); disegna(); return; }
+    if (pt) { foglio = { piatto: pt.dataset.piatto }; disegnaFoglio(); return; }
     const r = t.closest('[data-ripristina]');
     if (r) { nascosti = nascosti.filter(k => k !== r.dataset.ripristina); salva('nascosti', nascosti); disegna(); return; }
-    const li = t.closest('ul.voci li');
+    const li = t.closest('.foglio ul.voci li');
     if (li) { const k = li.dataset.k; presi.chiavi = presi.chiavi.includes(k) ? presi.chiavi.filter(x => x !== k) : presi.chiavi.concat(k); salva('presi', presi); disegna(); return; }
     const c = t.closest('[data-nuove]');
     if (c) { stato.nuove = c.dataset.nuove === '1'; salva('stato', stato); disegna(); return; }
