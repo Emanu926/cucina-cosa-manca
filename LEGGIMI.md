@@ -50,3 +50,6 @@ Le cose prese NON si spostano più in fondo (restano al loro posto, grigie e bar
 
 ## Aggiornamenti dell'app sul telefono (11/12/2026)
 GitHub Pages fa tenere ai telefoni la copia per 10 minuti: per questo la pagina controlla `versione.txt` (mai in cache) e, se il numero è diverso da `VERSIONE` in index.html, svuota le copie e si ricarica. **A ogni modifica dell'app: aumentare insieme `VERSIONE` in index.html, `versione.txt` e `CACHE` in sw.js.** I soli dati (dati.json) non ne hanno bisogno.
+
+## Versione 6 (11/12/2026)
+Tolto «Non mi interessa» (Emanuele: le cose che non interessano semplicemente non si spuntano). Pulsante verde in basso «Manda o salva le spuntate (N)»: apre il menu Condividi del telefono (WhatsApp, Note, Mail, File...) con l'elenco delle cose spuntate divise per reparto, ognuna con i piatti a cui serve. Senza menu Condividi: copia negli appunti.

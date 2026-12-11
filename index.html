@@ -97,6 +97,11 @@
   nav.basso button { flex: 1; border: 0; background: none; padding: 9px 4px 10px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
   nav.basso button span { font-size: 22px; line-height: 1; }
   nav.basso button.on { color: var(--accent); font-weight: 700; }
+  #barra { position: fixed; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); z-index: 9; display: flex; justify-content: center; padding: 0 12px 8px; pointer-events: none; }
+  #barra button { pointer-events: auto; width: 100%; max-width: 616px; border: 0; border-radius: 999px; padding: 13px 18px; font-size: 16px; font-weight: 700; color: #fff;
+                  background: linear-gradient(135deg, #2f9e57, #1f7a43); box-shadow: 0 6px 18px rgba(31,122,67,.4); }
+  body.con-barra { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+  .avviso-copia { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); z-index: 40; background: rgba(43,26,18,.92); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 15px; text-align: center; max-width: 85vw; }
   .azzera { display: block; margin: 6px auto 16px; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
   .avviso { background: #fff4d6; border: 1px solid #ecd48a; color: #6b5310; border-radius: 12px; padding: 8px 12px; font-size: 13.5px; margin-bottom: 12px; }
 </style>
@@ -108,6 +113,7 @@
   <div class="chips" id="chips"></div>
 </header>
 <main id="main"></main>
+<div id="barra"></div>
 <nav class="basso">
   <button data-vista="reparti" class="on"><span>🛒</span>Per reparto</button>
   <button data-vista="importanti"><span>⭐</span>Più utili</button>
@@ -123,7 +129,9 @@
   let dati = null, offline = false;
   let stato = Object.assign({ vista: 'reparti', nuove: false, chiusi: [] }, leggi('stato', {}));
   let presi = leggi('presi', {});       // { aggiornato, chiavi: [] } - si azzerano quando arrivano dati nuovi
-  let nascosti = leggi('nascosti', []); // chiavi nascoste, restano finche' non si ripristinano
+  // 11/12/2026: tolto "Non mi interessa" (Emanuele: quelle che non interessano semplicemente non si spuntano).
+  // Si svuota l'elenco dei nascosti salvato dalle versioni precedenti, cosi' non resta nulla di invisibile.
+  let nascosti = []; salva('nascosti', []);
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -181,8 +189,7 @@
                         : '<div class="m" style="color:var(--nuova)">✓ Con questa lo fai</div>') + '</div>';
       }).join('') +
       '<div class="bott">' + (preso ? '<button id="tog-spunta">Togli la spunta</button>' : '<button class="prim" id="presa">Presa ✓</button>') +
-      (nascosto ? '<button id="rimetti">Rimetti in lista</button>' : '<button id="nascondi">Non mi interessa</button>') +
-      '</div><div class="bott"><button id="chiudi">Chiudi</button></div>';
+      '<button id="chiudi">Chiudi</button></div>';
   }
 
   // per il piatto t: cosa manca ancora oltre a "tranne" (le cose gia' spuntate come prese non contano)
@@ -287,10 +294,14 @@
     if (stato.vista === 'piatti') out = vistaPiatti();
     else {
       out = stato.vista === 'importanti' ? vistaImportanti(tutti) : vistaReparti(tutti);
-      if (presi.chiavi.length) out += '<button class="azzera" id="azzera">Togli tutte le spunte (' + presi.chiavi.length + ')</button>';
+      if (presi.chiavi.length) out += '<button class="azzera" id="azzera">Togli tutte le spunte</button>';
       if (dati.quasi && dati.quasi.length) out += '<div class="box"><h2>Quasi finiti in casa</h2>' + dati.quasi.map(esc).join(', ') + '</div>';
     }
     $('#main').innerHTML = out;
+    // pulsante verde: manda o salva le cose spuntate (WhatsApp, Note, Mail, File... dal menu Condividi del telefono)
+    const n = presi.chiavi.filter(k => dati.articoli.some(a => a.k === k)).length;
+    $('#barra').innerHTML = n ? '<button id="condividi">📤 Manda o salva le spuntate (' + n + ')</button>' : '';
+    document.body.classList.toggle('con-barra', !!n);
     document.querySelectorAll('nav.basso button').forEach(b => b.classList.toggle('on', b.dataset.vista === stato.vista));
     disegnaFoglio();
   }
@@ -308,8 +319,6 @@
       const k = foglio.art;
       if (t.id === 'presa') { presi.chiavi = presi.chiavi.concat(k); salva('presi', presi); foglio = null; disegna(); return; }
       if (t.id === 'tog-spunta') { presi.chiavi = presi.chiavi.filter(x => x !== k); salva('presi', presi); foglio = null; disegna(); return; }
-      if (t.id === 'nascondi') { nascosti.push(k); salva('nascosti', nascosti); foglio = null; disegna(); return; }
-      if (t.id === 'rimetti') { nascosti = nascosti.filter(x => x !== k); salva('nascosti', nascosti); foglio = null; disegna(); return; }
     }
     const ar = t.closest('[data-art]');
     if (ar && !t.closest('.foglio')) { foglio = { art: ar.dataset.art }; disegnaFoglio(); return; }
@@ -323,6 +332,7 @@
     if (c) { stato.nuove = c.dataset.nuove === '1'; salva('stato', stato); disegna(); return; }
     const v = t.closest('[data-vista]');
     if (v) { stato.vista = v.dataset.vista; salva('stato', stato); disegna(); window.scrollTo(0, 0); return; }
+    if (t.closest('#condividi')) { condividi(); return; }
     if (t.id === 'azzera') { presi.chiavi = []; salva('presi', presi); disegna(); return; }
     if (t.closest('#ricarica')) { $('#agg').textContent = 'Aggiorno…'; carica(true); }
   });
@@ -332,8 +342,33 @@
     stato.chiusi = d.open ? stato.chiusi.filter(x => x !== rep) : Array.from(new Set(stato.chiusi.concat(rep)));
     salva('stato', stato);
   }, true);
+  function testoLista() {
+    const oggi = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' });
+    let t = '🛒 Da comprare (' + oggi + ')\n';
+    for (const rep of dati.reparti) {
+      const qui = dati.articoli.filter(a => a.reparto === rep && presi.chiavi.includes(a.k));
+      if (!qui.length) continue;
+      t += '\n' + (ICONE[rep] || '🧺') + ' ' + rep + '\n';
+      qui.forEach(a => { t += '• ' + a.nome + ' (per: ' + a.piatti.filter(p => p.casa || stato.nuove).map(p => p.t).join(', ') + ')\n'; });
+    }
+    return t;
+  }
+  function avvisa(msg) {
+    const d = document.createElement('div'); d.className = 'avviso-copia'; d.textContent = msg;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
+  }
+  async function condividi() {
+    const testo = testoLista();
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Da comprare', text: testo }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(testo); avvisa('Lista copiata: incollala dove vuoi'); }
+    catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(testo), '_blank'); }
+  }
+
   // l'app si aggiorna da sola: se su GitHub c'e' una versione piu' nuova di questa pagina, si ricarica (una volta)
-  const VERSIONE = '5';
+  const VERSIONE = '6';
   async function controllaVersione() {
     try {
       const r = await fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' });
