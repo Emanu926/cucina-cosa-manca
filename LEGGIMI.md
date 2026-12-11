@@ -1,0 +1,37 @@
+# App "Cosa manca" (Terazzi's Kitchen)
+
+Creata l'11/12/2026 sul fisso grande (DT-MATTEO), voluta da Emanuele.
+
+## Cos'è
+Un'app per il telefono (pagina web installabile, come le app delle vacanze) con le cose che **mancano in casa per fare
+i Piatti della casa**, divise per reparto del supermercato. Non è la lista della spesa: è l'elenco a cui fare
+attenzione quando si fa la spesa.
+
+- **Per reparto**: frutta e verdura, carne e salumi, pesce, latticini e uova, pane/pasta/riso, dispensa, (altro),
+  "non si comprano" in grigio (avanzi, ragù della cliente). Ogni reparto si apre e si chiude.
+- **Più utili**: in cima le cose che servono a più piatti.
+- **Piatto per piatto**: cosa manca per ogni piatto, e quali si fanno già.
+- In alto: "Piatti della casa" oppure "+ Nuove ricette" (le nuove in verde).
+- Tocco sul cerchio = preso (le spunte si azzerano da sole quando arrivano dati nuovi); × = nascondi (si
+  ripristina dal riquadro "Nascosti" in fondo). Tutto resta salvato sul telefono.
+- Funziona anche senza segnale (mostra l'ultima copia).
+
+## Come si aggiorna
+- `Cucina\app_mancanti.py` calcola i dati (stesso confronto ricette/dispensa della Lista della spesa, `mancanti.py`)
+  e scrive `App mancanti\dati.json`. Parte da solo alla fine di `genera_sito.py`.
+- Se il contenuto non cambia, la data resta quella vecchia (le spunte sul telefono non si perdono).
+- Un ingrediente nuovo senza reparto finisce in "Altro" e lo script lo dice: aggiungerne la radice in
+  `REPARTI` dentro `app_mancanti.py`.
+- Se la cartella `App mancanti` è un repository git collegato a GitHub e git c'è sul PC, `app_mancanti.py`
+  fa da solo commit + push: l'app online si aggiorna senza fare nulla.
+
+## Stato (11/12/2026)
+- App fatta e provata in locale (Chrome): tre viste, spunte, nascondi, nessun errore.
+- **NON ancora online.** Sul fisso grande mancano git e GitHub CLI. Serve UNA volta Emanuele per il
+  login GitHub. Due strade:
+  1. **Fisso grande:** installare git e gh (`winget install Git.Git GitHub.cli`), poi Emanuele digita
+     `! gh auth login`; poi Claude crea il repository `cucina-cosa-manca` (come vacanze-weekend-ancona),
+     attiva GitHub Pages e collega la cartella. Indirizzo previsto: emanu926.github.io/cucina-cosa-manca/
+  2. **Portatile** (git e account GitHub già pronti per le app vacanze): copiare la cartella da Drive e
+     pubblicarla da lì. Però l'aggiornamento automatico funzionerebbe solo dal PC dove c'è il repository.
+- Dopo la pubblicazione: su iPhone, Safari → indirizzo → Condividi → "Aggiungi a schermata Home".

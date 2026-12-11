@@ -1,0 +1,845 @@
+{
+ "aggiornato": "2026-12-11 18:59",
+ "reparti": [
+  "Frutta e verdura",
+  "Carne e salumi",
+  "Pesce",
+  "Latticini e uova",
+  "Pane, pasta e riso",
+  "Dispensa",
+  "Altro",
+  "Non si comprano"
+ ],
+ "articoli": [
+  {
+   "k": "avocad",
+   "nome": "Avocado",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Guacamole su pane tostato",
+     "casa": true
+    },
+    {
+     "t": "Guacamole su cracker con prosciutto crudo",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "basilic",
+   "nome": "Basilico",
+   "reparto": "Frutta e verdura",
+   "lieve": true,
+   "piatti": [
+    {
+     "t": "Pasta al pomodoro Terazzi",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "carot",
+   "nome": "Carota",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Minestrone di verdure con pasta",
+     "casa": true
+    },
+    {
+     "t": "Torta di carote con yogurt",
+     "casa": true
+    },
+    {
+     "t": "Yogurt al curry con cetrioli e carote",
+     "casa": true
+    },
+    {
+     "t": "Straccetti di pollo e cavolo saltati alla cinese",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "cavol",
+   "nome": "Cavolo cappuccio",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
+     "casa": true
+    },
+    {
+     "t": "Minestrone di verdure con pasta",
+     "casa": true
+    },
+    {
+     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+     "casa": true
+    },
+    {
+     "t": "Salsiccia e cavolo cappuccio stufati",
+     "casa": true
+    },
+    {
+     "t": "Straccetti di pollo e cavolo saltati alla cinese",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "cetriol",
+   "nome": "Cetriolo",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Yogurt al curry con cetrioli e carote",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "ment",
+   "nome": "Menta fresca",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "patat",
+   "nome": "Patate",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Minestrone di verdure con pasta",
+     "casa": true
+    },
+    {
+     "t": "Patate al forno al vapore",
+     "casa": true
+    },
+    {
+     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+     "casa": true
+    },
+    {
+     "t": "Trofie al pesto con patate e fagiolini",
+     "casa": true
+    },
+    {
+     "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "peperon",
+   "nome": "Peperoni gialli",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Risotto con peperoni, scamorza e speck",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "zucc",
+   "nome": "Zucca",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pasta con zucca e salsiccia",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "zucchin",
+   "nome": "Zucchine",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+     "casa": true
+    },
+    {
+     "t": "Minestrone di verdure con pasta",
+     "casa": true
+    },
+    {
+     "t": "Salmone e zucchine al vapore con burro e limone",
+     "casa": true
+    },
+    {
+     "t": "Schiacciata veloce alle zucchine",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "cosc",
+   "nome": "Cosce di pollo disossate",
+   "reparto": "Carne e salumi",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pollo marinato al forno con soia, miele, paprika e limone",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "fes",
+   "nome": "Orecchie di elefante già panate",
+   "reparto": "Carne e salumi",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Orecchia di elefante nel burro chiarificato",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "poll",
+   "nome": "Pollo",
+   "reparto": "Carne e salumi",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Straccetti di pollo e cavolo saltati alla cinese",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "prosciutt",
+   "nome": "Prosciutto crudo",
+   "reparto": "Carne e salumi",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Guacamole su cracker con prosciutto crudo",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "speck",
+   "nome": "Speck a fettine tonde",
+   "reparto": "Carne e salumi",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Risotto con peperoni, scamorza e speck",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "carapac",
+   "nome": "Carapaci di gambero congelati",
+   "reparto": "Pesce",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pasta al fumetto di carapaci con pomodorini",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "pesc",
+   "nome": "Filetti di pesce persico",
+   "reparto": "Pesce",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Risotto al pesce persico",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "gamber",
+   "nome": "Gamberi interi",
+   "reparto": "Pesce",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Gamberi saltati con burro chiarificato, aglio e limone",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "salmon",
+   "nome": "Tranci di salmone",
+   "reparto": "Pesce",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Salmone e zucchine al vapore con burro e limone",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "leerdammer",
+   "nome": "Leerdammer a fette",
+   "reparto": "Latticini e uova",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Zuppa di cipolle gratinata",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "mozzarell",
+   "nome": "Mozzarella campana",
+   "reparto": "Latticini e uova",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pomodorini e mozzarella con olio e scorza di limone",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "ricott",
+   "nome": "Ricotta",
+   "reparto": "Latticini e uova",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pasta ricotta e limone",
+     "casa": true
+    },
+    {
+     "t": "Torta di ricotta e cioccolato Ovomaltina",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "scamorz",
+   "nome": "Scamorza Vallelata",
+   "reparto": "Latticini e uova",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+     "casa": true
+    },
+    {
+     "t": "Pasta gratinata al forno",
+     "casa": false
+    },
+    {
+     "t": "Risotto con peperoni, scamorza e speck",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "yogurt",
+   "nome": "Yogurt bianco magro",
+   "reparto": "Latticini e uova",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Guacamole su pane tostato",
+     "casa": true
+    },
+    {
+     "t": "Torta di carote con yogurt",
+     "casa": true
+    },
+    {
+     "t": "Yogurt al curry con cetrioli e carote",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "michett",
+   "nome": "Michette piccole del panettiere",
+   "reparto": "Pane, pasta e riso",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Zuppa di cipolle gratinata",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "pizzoccher",
+   "nome": "Pizzoccheri della Valtellina I.G.P.",
+   "reparto": "Pane, pasta e riso",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "trofi",
+   "nome": "Trofie fresche",
+   "reparto": "Pane, pasta e riso",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Trofie al pesto con patate e fagiolini",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "vegetal",
+   "nome": "Brodo vegetale",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Risotto con peperoni, scamorza e speck",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "cioccolat",
+   "nome": "Cioccolato Ovomaltina",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Torta di ricotta e cioccolato Ovomaltina",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "nutell",
+   "nome": "Nutella",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Churros con zucchero e cannella",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "oliv",
+   "nome": "Olive",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Spaghetti con olive, acciughe e pomodoro",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "pest",
+   "nome": "Pesto alla genovese",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Trofie al pesto con patate e fagiolini",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "pinol",
+   "nome": "Pinoli",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Castagnaccio",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "vin",
+   "nome": "Vino bianco o Metodo Classico",
+   "reparto": "Dispensa",
+   "lieve": true,
+   "piatti": [
+    {
+     "t": "Pasta al fumetto di carapaci con pomodorini",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "fond",
+   "nome": "Fondo del pollo marinato",
+   "reparto": "Non si comprano",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Risotto alla crema di cavolfiore con il fondo del pollo marinato",
+     "casa": false
+    }
+   ]
+  },
+  {
+   "k": "ragù",
+   "nome": "Ragù di una cliente di Stefania",
+   "reparto": "Non si comprano",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pasta gratinata al forno",
+     "casa": false
+    }
+   ]
+  }
+ ],
+ "piatti": [
+  {
+   "t": "Amatriciana",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": []
+  },
+  {
+   "t": "Pasta al pomodoro Terazzi",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": []
+  },
+  {
+   "t": "Pollo al limone con piselli al burro",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "manca": []
+  },
+  {
+   "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
+   "casa": true,
+   "tipologia": "Zuppe",
+   "manca": [
+    "Cavolo cappuccio"
+   ]
+  },
+  {
+   "t": "Orecchia di elefante nel burro chiarificato",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "manca": [
+    "Orecchie di elefante già panate"
+   ]
+  },
+  {
+   "t": "Pasta al fumetto di carapaci con pomodorini",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Carapaci di gambero congelati"
+   ]
+  },
+  {
+   "t": "Pasta con zucca e salsiccia",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Zucca"
+   ]
+  },
+  {
+   "t": "Pasta ricotta e limone",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Ricotta"
+   ]
+  },
+  {
+   "t": "Patate al forno al vapore",
+   "casa": true,
+   "tipologia": "Contorni",
+   "manca": [
+    "Patate"
+   ]
+  },
+  {
+   "t": "Risotto al pesce persico",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Filetti di pesce persico"
+   ]
+  },
+  {
+   "t": "Salsiccia e cavolo cappuccio stufati",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "manca": [
+    "Cavolo cappuccio"
+   ]
+  },
+  {
+   "t": "Schiacciata veloce alle zucchine",
+   "casa": true,
+   "tipologia": "Torte salate e schiacciate",
+   "manca": [
+    "Zucchine"
+   ]
+  },
+  {
+   "t": "Spaghetti con olive, acciughe e pomodoro",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Olive"
+   ]
+  },
+  {
+   "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+   "casa": true,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Zucchine",
+    "Menta fresca"
+   ]
+  },
+  {
+   "t": "Guacamole su pane tostato",
+   "casa": true,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Avocado",
+    "Yogurt bianco magro"
+   ]
+  },
+  {
+   "t": "Salmone e zucchine al vapore con burro e limone",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "manca": [
+    "Tranci di salmone",
+    "Zucchine"
+   ]
+  },
+  {
+   "t": "Torta di carote con yogurt",
+   "casa": true,
+   "tipologia": "Dolci e torte",
+   "manca": [
+    "Carota",
+    "Yogurt bianco magro"
+   ]
+  },
+  {
+   "t": "Zuppa di cipolle gratinata",
+   "casa": true,
+   "tipologia": "Zuppe",
+   "manca": [
+    "Michette piccole del panettiere",
+    "Leerdammer a fette"
+   ]
+  },
+  {
+   "t": "Trofie al pesto con patate e fagiolini",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Trofie fresche",
+    "Patate",
+    "Pesto alla genovese"
+   ]
+  },
+  {
+   "t": "Yogurt al curry con cetrioli e carote",
+   "casa": true,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Yogurt bianco magro",
+    "Cetriolo",
+    "Carota"
+   ]
+  },
+  {
+   "t": "Minestrone di verdure con pasta",
+   "casa": true,
+   "tipologia": "Zuppe",
+   "manca": [
+    "Zucchine",
+    "Carota",
+    "Patate",
+    "Cavolo cappuccio"
+   ]
+  },
+  {
+   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Pizzoccheri della Valtellina I.G.P.",
+    "Patate",
+    "Cavolo cappuccio",
+    "Scamorza Vallelata"
+   ]
+  },
+  {
+   "t": "Pollo al limone con piselli e pancetta croccante",
+   "casa": false,
+   "tipologia": "Secondi piatti",
+   "manca": []
+  },
+  {
+   "t": "Tartine con crema di tonno, bottarga e limone",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "manca": []
+  },
+  {
+   "t": "Castagnaccio",
+   "casa": false,
+   "tipologia": "Dolci e torte",
+   "manca": [
+    "Pinoli"
+   ]
+  },
+  {
+   "t": "Churros con zucchero e cannella",
+   "casa": false,
+   "tipologia": "Dolci e torte",
+   "manca": [
+    "Nutella"
+   ]
+  },
+  {
+   "t": "Gamberi saltati con burro chiarificato, aglio e limone",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Gamberi interi"
+   ]
+  },
+  {
+   "t": "Pollo marinato al forno con soia, miele, paprika e limone",
+   "casa": false,
+   "tipologia": "Secondi piatti",
+   "manca": [
+    "Cosce di pollo disossate"
+   ]
+  },
+  {
+   "t": "Pomodorini e mozzarella con olio e scorza di limone",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Mozzarella campana"
+   ]
+  },
+  {
+   "t": "Risotto alla crema di cavolfiore con il fondo del pollo marinato",
+   "casa": false,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Fondo del pollo marinato"
+   ]
+  },
+  {
+   "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
+   "casa": false,
+   "tipologia": "Secondi piatti",
+   "manca": [
+    "Patate"
+   ]
+  },
+  {
+   "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Zucchine",
+    "Menta fresca"
+   ]
+  },
+  {
+   "t": "Guacamole su cracker con prosciutto crudo",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "manca": [
+    "Avocado",
+    "Prosciutto crudo"
+   ]
+  },
+  {
+   "t": "Pasta gratinata al forno",
+   "casa": false,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Ragù di una cliente di Stefania",
+    "Scamorza Vallelata"
+   ]
+  },
+  {
+   "t": "Torta di ricotta e cioccolato Ovomaltina",
+   "casa": false,
+   "tipologia": "Dolci e torte",
+   "manca": [
+    "Ricotta",
+    "Cioccolato Ovomaltina"
+   ]
+  },
+  {
+   "t": "Straccetti di pollo e cavolo saltati alla cinese",
+   "casa": false,
+   "tipologia": "Secondi piatti",
+   "manca": [
+    "Pollo",
+    "Cavolo cappuccio",
+    "Carota"
+   ]
+  },
+  {
+   "t": "Risotto con peperoni, scamorza e speck",
+   "casa": false,
+   "tipologia": "Primi piatti",
+   "manca": [
+    "Peperoni gialli",
+    "Scamorza Vallelata",
+    "Speck a fettine tonde",
+    "Brodo vegetale"
+   ]
+  }
+ ],
+ "quasi": [
+  "Parmigiano Reggiano oltre 24 mesi CPL Parma",
+  "Ketchup",
+  "Pere Decana",
+  "Crema di tonno siciliana"
+ ]
+}

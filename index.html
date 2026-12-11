@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cosa manca">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" href="icona-192.png">
+<title>Cosa manca — Terazzi’s Kitchen</title>
+<style>
+  :root { --accent: #b5532a; --accent2: #d0703f; --scuro: #2b1a12; --bg: #fbf7f1; --ink: #2b2622; --muted: #7a6f66;
+          --line: #e6dccf; --nuova: #3f7a4a; --nuova-bg: #e5f0e3; --casa-bg: #f8e3d6; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.4;
+         padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  header { position: sticky; top: 0; z-index: 10; color: #fbf3e4; padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+           background: linear-gradient(180deg, rgba(43,26,18,.98), rgba(58,36,24,.97)); box-shadow: 0 6px 18px rgba(43,26,18,.25); }
+  .testa { display: flex; align-items: center; gap: 10px; }
+  .testa h1 { font-family: Georgia, "Times New Roman", serif; font-size: 22px; margin: 0; flex: 1; }
+  .testa button { background: rgba(251,243,228,.12); color: #fbf3e4; border: 0; border-radius: 999px; width: 40px; height: 40px; font-size: 19px; }
+  .agg { font-size: 12px; color: #d9c3a6; margin: 2px 0 10px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1px solid rgba(251,243,228,.3); background: transparent; color: #fbf3e4; border-radius: 999px;
+          padding: 7px 13px; font-size: 14px; }
+  .chip.on { background: linear-gradient(135deg, var(--accent2), var(--accent)); border-color: transparent; box-shadow: 0 3px 10px rgba(181,83,42,.45); }
+  main { padding: 14px 12px 0; max-width: 640px; margin: 0 auto; }
+  .intro { font-size: 13.5px; color: var(--muted); margin: 0 4px 12px; }
+  .reparto { background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+  .reparto > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 13px 16px; font-weight: 700; font-size: 17px; cursor: pointer; }
+  .reparto > summary::-webkit-details-marker { display: none; }
+  .reparto > summary .ico { font-size: 22px; }
+  .reparto > summary .nome { flex: 1; }
+  .reparto > summary .conta { background: var(--accent); color: #fff; font-size: 13px; border-radius: 999px; padding: 2px 10px; }
+  .reparto > summary::after { content: "▾"; color: var(--muted); transition: transform .2s; }
+  .reparto:not([open]) > summary::after { transform: rotate(-90deg); }
+  .reparto.grigio > summary { color: var(--muted); font-weight: 600; font-size: 15px; }
+  .reparto.grigio .conta { background: #b9ada1; }
+  ul.voci { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  ul.voci li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px 12px 16px; border-bottom: 1px solid var(--line); }
+  ul.voci li:last-child { border-bottom: 0; }
+  .spunta { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #cdbfb0; background: #fff; margin-top: 1px;
+            display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 700; }
+  .corpo { flex: 1; min-width: 0; }
+  .cosa { font-weight: 650; font-size: 16.5px; }
+  .cosa .n { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--casa-bg); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+  .serve { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  .serve .p { display: inline-block; border-radius: 6px; padding: 0 6px; margin: 2px 3px 0 0; }
+  .serve .p.casa { background: var(--casa-bg); color: #8f3f1d; }
+  .serve .p.nuova { background: var(--nuova-bg); color: var(--nuova); }
+  .lieve .cosa { font-weight: 500; color: var(--muted); }
+  .lieve .cosa::after { content: " · si fa anche senza"; font-size: 12px; font-weight: 400; }
+  .nascondi { flex: none; border: 0; background: none; color: #b9ada1; font-size: 20px; width: 32px; height: 32px; margin: -2px -6px 0 0; }
+  li.preso .spunta { background: var(--nuova); border-color: var(--nuova); }
+  li.preso .cosa { text-decoration: line-through; color: var(--muted); }
+  li.preso .serve { opacity: .55; }
+  .vuoto { text-align: center; color: var(--muted); padding: 30px 10px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; font-size: 14.5px; }
+  .box h2 { font-size: 15px; margin: 0 0 6px; color: var(--accent); }
+  .box button.rip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 4px 10px; margin: 4px 4px 0 0; font-size: 13px; color: var(--ink); }
+  .piatto { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; margin-bottom: 8px; }
+  .piatto .t { font-weight: 650; }
+  .piatto .tip { font-size: 12px; color: var(--muted); }
+  .piatto .m { font-size: 14px; color: #a2401f; margin-top: 3px; }
+  .piatto.nuova .t { color: var(--nuova); }
+  .titolo-sez { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 16px 4px 8px; }
+  .pronti { font-size: 14.5px; }
+  nav.basso { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; background: #fff; border-top: 1px solid var(--line);
+              padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -4px 16px rgba(43,26,18,.08); }
+  nav.basso button { flex: 1; border: 0; background: none; padding: 9px 4px 10px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav.basso button span { font-size: 22px; line-height: 1; }
+  nav.basso button.on { color: var(--accent); font-weight: 700; }
+  .azzera { display: block; margin: 6px auto 16px; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+  .avviso { background: #fff4d6; border: 1px solid #ecd48a; color: #6b5310; border-radius: 12px; padding: 8px 12px; font-size: 13.5px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="testa"><h1>Cosa manca</h1><button id="ricarica" title="Aggiorna" aria-label="Aggiorna">↻</button></div>
+  <div class="agg" id="agg">Carico…</div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="main"></main>
+<nav class="basso">
+  <button data-vista="reparti" class="on"><span>🛒</span>Per reparto</button>
+  <button data-vista="importanti"><span>⭐</span>Più utili</button>
+  <button data-vista="piatti"><span>🍽️</span>Piatto per piatto</button>
+</nav>
+<script>
+(function () {
+  const ICONE = { 'Frutta e verdura': '🥕', 'Carne e salumi': '🥩', 'Pesce': '🐟', 'Latticini e uova': '🧀',
+                  'Pane, pasta e riso': '🍝', 'Dispensa': '🫙', 'Altro': '🧺', 'Non si comprano': '🎁' };
+  const LS = k => 'cosamanca.' + k;
+  const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem(LS(k))) ?? d; } catch (e) { return d; } };
+  const salva = (k, v) => localStorage.setItem(LS(k), JSON.stringify(v));
+  let dati = null, offline = false;
+  let stato = Object.assign({ vista: 'reparti', nuove: false, chiusi: [] }, leggi('stato', {}));
+  let presi = leggi('presi', {});       // { aggiornato, chiavi: [] } - si azzerano quando arrivano dati nuovi
+  let nascosti = leggi('nascosti', []); // chiavi nascoste, restano finche' non si ripristinano
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  async function carica(forza) {
+    try {
+      const r = await fetch('dati.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      dati = await r.json(); offline = false;
+      salva('copia', dati);
+    } catch (e) {
+      dati = leggi('copia', null); offline = true;
+    }
+    if (dati && presi.aggiornato !== dati.aggiornato) { presi = { aggiornato: dati.aggiornato, chiavi: [] }; salva('presi', presi); }
+    disegna();
+  }
+
+  function quando(s) {
+    const [d, h] = s.split(' '); const [y, m, g] = d.split('-');
+    return 'Aggiornato il ' + g + '/' + m + '/' + y + ' alle ' + h;
+  }
+
+  function visibili() {
+    return dati.articoli.map(a => Object.assign({}, a, { piatti: a.piatti.filter(p => p.casa || stato.nuove) }))
+                        .filter(a => a.piatti.length);
+  }
+
+  function voce(a) {
+    const preso = presi.chiavi.includes(a.k);
+    const casa = a.piatti.filter(p => p.casa).length;
+    return '<li class="' + (preso ? 'preso ' : '') + (a.lieve ? 'lieve' : '') + '" data-k="' + esc(a.k) + '">' +
+      '<span class="spunta">' + (preso ? '✓' : '') + '</span>' +
+      '<div class="corpo"><div class="cosa">' + esc(a.nome) + (a.piatti.length > 1 ? '<span class="n">' + a.piatti.length + ' piatti</span>' : '') + '</div>' +
+      '<div class="serve">' + a.piatti.map(p => '<span class="p ' + (p.casa ? 'casa' : 'nuova') + '">' + esc(p.t) + '</span>').join('') + '</div></div>' +
+      '<button class="nascondi" data-nascondi="' + esc(a.k) + '" aria-label="Nascondi">×</button></li>';
+  }
+
+  function ordina(lista) {
+    return lista.slice().sort((x, y) => (presi.chiavi.includes(x.k) - presi.chiavi.includes(y.k)) || (x.lieve - y.lieve) ||
+                                       x.nome.localeCompare(y.nome, 'it'));
+  }
+
+  function chips() {
+    $('#chips').innerHTML =
+      '<button class="chip ' + (!stato.nuove ? 'on' : '') + '" data-nuove="0">Piatti della casa</button>' +
+      '<button class="chip ' + (stato.nuove ? 'on' : '') + '" data-nuove="1">+ Nuove ricette</button>';
+  }
+
+  function bloccoNascosti(tutti) {
+    const h = tutti.filter(a => nascosti.includes(a.k));
+    if (!h.length) return '';
+    return '<div class="box"><h2>Nascosti (' + h.length + ')</h2>Tocca per rimetterli in lista:<br>' +
+      h.map(a => '<button class="rip" data-ripristina="' + esc(a.k) + '">' + esc(a.nome) + '</button>').join('') + '</div>';
+  }
+
+  function vistaReparti(tutti) {
+    const lista = tutti.filter(a => !nascosti.includes(a.k));
+    let out = '<p class="intro">Non è la lista della spesa: sono le cose che mancano in casa per fare i piatti. Tocca il cerchio quando la prendi, la × per nasconderla.</p>';
+    for (const rep of dati.reparti) {
+      const qui = ordina(lista.filter(a => a.reparto === rep));
+      if (!qui.length) continue;
+      const grigio = rep === 'Non si comprano';
+      const aperto = !stato.chiusi.includes(rep) && !grigio;
+      const daPrendere = qui.filter(a => !presi.chiavi.includes(a.k)).length;
+      out += '<details class="reparto' + (grigio ? ' grigio' : '') + '" data-rep="' + esc(rep) + '"' + (aperto ? ' open' : '') + '>' +
+        '<summary><span class="ico">' + (ICONE[rep] || '🧺') + '</span><span class="nome">' + esc(rep) + '</span><span class="conta">' + daPrendere + '</span></summary>' +
+        '<ul class="voci">' + qui.map(voce).join('') + '</ul></details>';
+    }
+    if (!lista.length) out += '<p class="vuoto">Non manca niente: con quello che c’è in casa si fanno tutti i piatti.</p>';
+    return out + bloccoNascosti(tutti);
+  }
+
+  function vistaImportanti(tutti) {
+    const lista = tutti.filter(a => !nascosti.includes(a.k) && a.reparto !== 'Non si comprano' && !a.lieve)
+      .sort((x, y) => (presi.chiavi.includes(x.k) - presi.chiavi.includes(y.k)) || (y.piatti.length - x.piatti.length) ||
+                      x.nome.localeCompare(y.nome, 'it'));
+    return '<p class="intro">In cima le cose che sbloccano più piatti: sono quelle a cui fare più attenzione.</p>' +
+      '<div class="reparto"><ul class="voci">' + lista.map(voce).join('') + '</ul></div>' + bloccoNascosti(tutti);
+  }
+
+  function vistaPiatti() {
+    const p = dati.piatti.filter(x => x.casa || stato.nuove);
+    const manca = p.filter(x => x.manca.length), pronti = p.filter(x => !x.manca.length);
+    let out = '<p class="intro">Per ogni piatto, cosa manca per poterlo fare.</p>';
+    out += manca.map(x => '<div class="piatto ' + (x.casa ? 'casa' : 'nuova') + '"><div class="t">' + esc(x.t) + '</div><div class="tip">' +
+      esc(x.tipologia) + (x.casa ? '' : ' · nuova ricetta') + '</div><div class="m">Manca: ' + esc(x.manca.join(', ').toLowerCase()) + '</div></div>').join('');
+    if (pronti.length) out += '<div class="titolo-sez">Si fanno già, c’è tutto</div><div class="box pronti">' + pronti.map(x => esc(x.t)).join(' · ') + '</div>';
+    return out;
+  }
+
+  function disegna() {
+    chips();
+    if (!dati) { $('#main').innerHTML = '<p class="vuoto">Non riesco a leggere i dati. Controlla la connessione e tocca ↻.</p>'; $('#agg').textContent = ''; return; }
+    $('#agg').textContent = quando(dati.aggiornato) + (offline ? ' · senza connessione, ultima copia' : '');
+    const tutti = visibili();
+    let out = '';
+    if (stato.vista === 'piatti') out = vistaPiatti();
+    else {
+      out = stato.vista === 'importanti' ? vistaImportanti(tutti) : vistaReparti(tutti);
+      if (presi.chiavi.length) out += '<button class="azzera" id="azzera">Togli tutte le spunte (' + presi.chiavi.length + ')</button>';
+      if (dati.quasi && dati.quasi.length) out += '<div class="box"><h2>Quasi finiti in casa</h2>' + dati.quasi.map(esc).join(', ') + '</div>';
+    }
+    $('#main').innerHTML = out;
+    document.querySelectorAll('nav.basso button').forEach(b => b.classList.toggle('on', b.dataset.vista === stato.vista));
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const n = t.closest('[data-nascondi]');
+    if (n) { e.stopPropagation(); nascosti.push(n.dataset.nascondi); salva('nascosti', nascosti); disegna(); return; }
+    const r = t.closest('[data-ripristina]');
+    if (r) { nascosti = nascosti.filter(k => k !== r.dataset.ripristina); salva('nascosti', nascosti); disegna(); return; }
+    const li = t.closest('ul.voci li');
+    if (li) { const k = li.dataset.k; presi.chiavi = presi.chiavi.includes(k) ? presi.chiavi.filter(x => x !== k) : presi.chiavi.concat(k); salva('presi', presi); disegna(); return; }
+    const c = t.closest('[data-nuove]');
+    if (c) { stato.nuove = c.dataset.nuove === '1'; salva('stato', stato); disegna(); return; }
+    const v = t.closest('[data-vista]');
+    if (v) { stato.vista = v.dataset.vista; salva('stato', stato); disegna(); window.scrollTo(0, 0); return; }
+    if (t.id === 'azzera') { presi.chiavi = []; salva('presi', presi); disegna(); return; }
+    if (t.closest('#ricarica')) { $('#agg').textContent = 'Aggiorno…'; carica(true); }
+  });
+  document.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details.reparto') || d.classList.contains('grigio')) return;
+    const rep = d.dataset.rep;
+    stato.chiusi = d.open ? stato.chiusi.filter(x => x !== rep) : Array.from(new Set(stato.chiusi.concat(rep)));
+    salva('stato', stato);
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') carica(); });
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+  carica();
+})();
+</script>
+</body>
+</html>
