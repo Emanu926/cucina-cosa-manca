@@ -25,7 +25,13 @@ attenzione quando si fa la spesa.
 - Se la cartella `App mancanti` è un repository git collegato a GitHub e git c'è sul PC, `app_mancanti.py`
   fa da solo commit + push: l'app online si aggiorna senza fare nulla.
 
-## Stato (11/12/2026)
+## Stato (11/12/2026, sera): ONLINE
+- Indirizzo: **https://emanu926.github.io/cucina-cosa-manca/** (repository pubblico Emanu926/cucina-cosa-manca, GitHub Pages).
+- Sul fisso grande ora ci sono git e GitHub CLI, con il login di Emanuele fatto: ogni `genera_sito.py` su questo PC
+  pubblica da solo i dati nuovi. Dagli altri PC i dati si rifanno solo in locale (lì la cartella non è collegata).
+- Copiando la Cucina su Drive escludere la cartella `.git` di `App mancanti` (robocopy `/XD .git`).
+
+## Storia (prima della pubblicazione)
 - App fatta e provata in locale (Chrome): tre viste, spunte, nascondi, nessun errore.
 - **NON ancora online.** Sul fisso grande mancano git e GitHub CLI. Serve UNA volta Emanuele per il
   login GitHub. Due strade:
