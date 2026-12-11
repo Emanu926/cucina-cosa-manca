@@ -1,5 +1,5 @@
-// Cosa manca: l'app si apre anche senza segnale (ultima copia); i dati si chiedono sempre prima alla rete.
-const CACHE = 'cosamanca-v1';
+﻿// Cosa manca: l'app si apre anche senza segnale (ultima copia); i dati si chiedono sempre prima alla rete.
+const CACHE = 'cosamanca-v2';
 const GUSCIO = ['./', 'index.html', 'manifest.webmanifest', 'icona-180.png', 'icona-192.png', 'icona-512.png'];
 
 self.addEventListener('install', e => {

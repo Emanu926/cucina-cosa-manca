@@ -54,6 +54,27 @@
   .serve .p { display: inline-block; border-radius: 6px; padding: 0 6px; margin: 2px 3px 0 0; }
   .serve .p.casa { background: var(--casa-bg); color: #8f3f1d; }
   .serve .p.nuova { background: var(--nuova-bg); color: var(--nuova); }
+  .serve .p { cursor: pointer; padding: 2px 4px 2px 7px; border: 1px solid transparent; }
+  .serve .p:active { border-color: currentColor; }
+  .serve .p b { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 6px; margin-left: 4px; color: #fff; vertical-align: 1px; }
+  .serve .p b.ok { background: var(--nuova); }
+  .serve .p b.piu { background: #e07b2e; }
+  .leg b { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 6px; color: #fff; }
+  .leg b.ok { background: var(--nuova); } .leg b.piu { background: #e07b2e; }
+  .velo { position: fixed; inset: 0; z-index: 30; background: rgba(43,26,18,.45); display: flex; align-items: flex-end; justify-content: center; }
+  .foglio { background: var(--bg); width: 100%; max-width: 640px; max-height: 82vh; overflow-y: auto; border-radius: 20px 20px 0 0;
+            padding: 8px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(0,0,0,.25); animation: su .2s ease-out; }
+  @keyframes su { from { transform: translateY(40px); opacity: .4; } }
+  .foglio .maniglia { width: 44px; height: 5px; border-radius: 3px; background: #d6c8b8; margin: 4px auto 12px; }
+  .foglio h2 { font-family: Georgia, "Times New Roman", serif; font-size: 21px; margin: 0 0 2px; }
+  .foglio .tip { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .foglio .esito { border-radius: 12px; padding: 9px 12px; font-weight: 650; font-size: 15px; margin-bottom: 10px; }
+  .foglio .esito.ok { background: var(--nuova-bg); color: var(--nuova); }
+  .foglio .esito.no { background: #fde9d9; color: #a2401f; }
+  .foglio ul.voci { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .foglio .bott { display: flex; gap: 10px; margin-top: 12px; }
+  .foglio .bott button { flex: 1; border-radius: 999px; padding: 11px; font-size: 15px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  .foglio .bott button.prim { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #fff; border: 0; }
   .lieve .cosa { font-weight: 500; color: var(--muted); }
   .lieve .cosa::after { content: " · si fa anche senza"; font-size: 12px; font-weight: 400; }
   .nascondi { flex: none; border: 0; background: none; color: #b9ada1; font-size: 20px; width: 32px; height: 32px; margin: -2px -6px 0 0; }
@@ -135,9 +156,45 @@
     return '<li class="' + (preso ? 'preso ' : '') + (a.lieve ? 'lieve' : '') + '" data-k="' + esc(a.k) + '">' +
       '<span class="spunta">' + (preso ? '✓' : '') + '</span>' +
       '<div class="corpo"><div class="cosa">' + esc(a.nome) + (a.piatti.length > 1 ? '<span class="n">' + a.piatti.length + ' piatti</span>' : '') + '</div>' +
-      '<div class="serve">' + a.piatti.map(p => '<span class="p ' + (p.casa ? 'casa' : 'nuova') + '">' + esc(p.t) + '</span>').join('') + '</div></div>' +
+      '<div class="serve">' + a.piatti.map(p => {
+        const altri = ancora(p.t, a.k).length;
+        return '<span class="p ' + (p.casa ? 'casa' : 'nuova') + '" data-piatto="' + esc(p.t) + '">' + esc(p.t) +
+               (altri ? '<b class="piu">+' + altri + '</b>' : '<b class="ok">✓</b>') + '</span>';
+      }).join('') + '</div></div>' +
       '<button class="nascondi" data-nascondi="' + esc(a.k) + '" aria-label="Nascondi">×</button></li>';
   }
+
+  // per il piatto t: cosa manca ancora oltre a "tranne" (le cose gia' spuntate come prese non contano)
+  function ancora(t, tranne) {
+    const p = dati.piatti.find(x => x.t === t);
+    return p && p.k ? p.k.filter(k => k !== tranne && !presi.chiavi.includes(k)) : [];
+  }
+
+  let foglio = null; // titolo del piatto aperto nella finestrella
+  function disegnaFoglio() {
+    const vecchio = document.getElementById('velo'); if (vecchio) vecchio.remove();
+    const p = foglio && dati.piatti.find(x => x.t === foglio);
+    if (!p) { foglio = null; return; }
+    const voci = (p.k || []).map(k => dati.articoli.find(a => a.k === k)).filter(Boolean);
+    const restano = voci.filter(a => !presi.chiavi.includes(a.k)).length;
+    const esito = !voci.length ? '<div class="esito ok">C’è già tutto in casa per farlo ✓</div>'
+      : restano ? '<div class="esito no">Per farlo ' + (restano === 1 ? 'manca ancora 1 cosa' : 'mancano ancora ' + restano + ' cose') + '</div>'
+      : '<div class="esito ok">Con queste hai tutto per farlo ✓</div>';
+    const v = document.createElement('div');
+    v.className = 'velo'; v.id = 'velo';
+    v.innerHTML = '<div class="foglio" role="dialog" aria-label="' + esc(p.t) + '"><div class="maniglia"></div><h2>' + esc(p.t) + '</h2>' +
+      '<div class="tip">' + esc(p.tipologia) + (p.casa ? ' · piatto della casa' : ' · nuova ricetta') + '</div>' + esito +
+      (voci.length ? '<ul class="voci">' + voci.map(a => {
+        const preso = presi.chiavi.includes(a.k);
+        return '<li class="' + (preso ? 'preso' : '') + '" data-k="' + esc(a.k) + '"><span class="spunta">' + (preso ? '✓' : '') + '</span>' +
+               '<div class="corpo"><div class="cosa">' + esc(a.nome) + '</div><div class="serve">' + esc(a.reparto) + '</div></div></li>';
+      }).join('') + '</ul>' : '') +
+      '<div class="bott">' + (restano ? '<button class="prim" id="tutto">Spunta tutto</button>' : '') + '<button id="chiudi">Chiudi</button></div></div>';
+    document.body.appendChild(v);
+  }
+
+  const LEGENDA = '<p class="intro leg">Accanto a ogni piatto: <b class="ok">✓</b> basta questa cosa per farlo · ' +
+                  '<b class="piu">+2</b> mancano altre 2 cose. Tocca il piatto per vederle.</p>';
 
   function ordina(lista) {
     return lista.slice().sort((x, y) => (presi.chiavi.includes(x.k) - presi.chiavi.includes(y.k)) || (x.lieve - y.lieve) ||
@@ -159,7 +216,7 @@
 
   function vistaReparti(tutti) {
     const lista = tutti.filter(a => !nascosti.includes(a.k));
-    let out = '<p class="intro">Non è la lista della spesa: sono le cose che mancano in casa per fare i piatti. Tocca il cerchio quando la prendi, la × per nasconderla.</p>';
+    let out = '<p class="intro">Non è la lista della spesa: sono le cose che mancano in casa per fare i piatti. Tocca il cerchio quando la prendi, la × per nasconderla.</p>' + LEGENDA;
     for (const rep of dati.reparti) {
       const qui = ordina(lista.filter(a => a.reparto === rep));
       if (!qui.length) continue;
@@ -178,15 +235,15 @@
     const lista = tutti.filter(a => !nascosti.includes(a.k) && a.reparto !== 'Non si comprano' && !a.lieve)
       .sort((x, y) => (presi.chiavi.includes(x.k) - presi.chiavi.includes(y.k)) || (y.piatti.length - x.piatti.length) ||
                       x.nome.localeCompare(y.nome, 'it'));
-    return '<p class="intro">In cima le cose che sbloccano più piatti: sono quelle a cui fare più attenzione.</p>' +
+    return '<p class="intro">In cima le cose che sbloccano più piatti: sono quelle a cui fare più attenzione.</p>' + LEGENDA +
       '<div class="reparto"><ul class="voci">' + lista.map(voce).join('') + '</ul></div>' + bloccoNascosti(tutti);
   }
 
   function vistaPiatti() {
     const p = dati.piatti.filter(x => x.casa || stato.nuove);
     const manca = p.filter(x => x.manca.length), pronti = p.filter(x => !x.manca.length);
-    let out = '<p class="intro">Per ogni piatto, cosa manca per poterlo fare.</p>';
-    out += manca.map(x => '<div class="piatto ' + (x.casa ? 'casa' : 'nuova') + '"><div class="t">' + esc(x.t) + '</div><div class="tip">' +
+    let out = '<p class="intro">Per ogni piatto, cosa manca per poterlo fare. Tocca un piatto per spuntare le cose prese.</p>';
+    out += manca.map(x => '<div class="piatto ' + (x.casa ? 'casa' : 'nuova') + '" data-piatto="' + esc(x.t) + '"><div class="t">' + esc(x.t) + '</div><div class="tip">' +
       esc(x.tipologia) + (x.casa ? '' : ' · nuova ricetta') + '</div><div class="m">Manca: ' + esc(x.manca.join(', ').toLowerCase()) + '</div></div>').join('');
     if (pronti.length) out += '<div class="titolo-sez">Si fanno già, c’è tutto</div><div class="box pronti">' + pronti.map(x => esc(x.t)).join(' · ') + '</div>';
     return out;
@@ -206,10 +263,19 @@
     }
     $('#main').innerHTML = out;
     document.querySelectorAll('nav.basso button').forEach(b => b.classList.toggle('on', b.dataset.vista === stato.vista));
+    disegnaFoglio();
   }
 
   document.addEventListener('click', e => {
     const t = e.target;
+    if (t.id === 'velo' || t.id === 'chiudi') { foglio = null; disegnaFoglio(); return; }
+    if (t.id === 'tutto') {
+      const p = dati.piatti.find(x => x.t === foglio);
+      if (p) { presi.chiavi = Array.from(new Set(presi.chiavi.concat(p.k || []))); salva('presi', presi); disegna(); }
+      return;
+    }
+    const pt = t.closest('[data-piatto]');
+    if (pt) { e.stopPropagation(); foglio = pt.dataset.piatto; disegnaFoglio(); return; }
     const n = t.closest('[data-nascondi]');
     if (n) { e.stopPropagation(); nascosti.push(n.dataset.nascondi); salva('nascosti', nascosti); disegna(); return; }
     const r = t.closest('[data-ripristina]');

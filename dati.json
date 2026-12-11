@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11 18:59",
+ "aggiornato": "2026-12-11 19:11",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -529,24 +529,30 @@
    "t": "Amatriciana",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [],
    "manca": []
   },
   {
    "t": "Pasta al pomodoro Terazzi",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [],
    "manca": []
   },
   {
    "t": "Pollo al limone con piselli al burro",
    "casa": true,
    "tipologia": "Secondi piatti",
+   "k": [],
    "manca": []
   },
   {
    "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
    "casa": true,
    "tipologia": "Zuppe",
+   "k": [
+    "cavol"
+   ],
    "manca": [
     "Cavolo cappuccio"
    ]
@@ -555,6 +561,9 @@
    "t": "Orecchia di elefante nel burro chiarificato",
    "casa": true,
    "tipologia": "Secondi piatti",
+   "k": [
+    "fes"
+   ],
    "manca": [
     "Orecchie di elefante già panate"
    ]
@@ -563,6 +572,9 @@
    "t": "Pasta al fumetto di carapaci con pomodorini",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "carapac"
+   ],
    "manca": [
     "Carapaci di gambero congelati"
    ]
@@ -571,6 +583,9 @@
    "t": "Pasta con zucca e salsiccia",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "zucc"
+   ],
    "manca": [
     "Zucca"
    ]
@@ -579,6 +594,9 @@
    "t": "Pasta ricotta e limone",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "ricott"
+   ],
    "manca": [
     "Ricotta"
    ]
@@ -587,6 +605,9 @@
    "t": "Patate al forno al vapore",
    "casa": true,
    "tipologia": "Contorni",
+   "k": [
+    "patat"
+   ],
    "manca": [
     "Patate"
    ]
@@ -595,6 +616,9 @@
    "t": "Risotto al pesce persico",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "pesc"
+   ],
    "manca": [
     "Filetti di pesce persico"
    ]
@@ -603,6 +627,9 @@
    "t": "Salsiccia e cavolo cappuccio stufati",
    "casa": true,
    "tipologia": "Secondi piatti",
+   "k": [
+    "cavol"
+   ],
    "manca": [
     "Cavolo cappuccio"
    ]
@@ -611,6 +638,9 @@
    "t": "Schiacciata veloce alle zucchine",
    "casa": true,
    "tipologia": "Torte salate e schiacciate",
+   "k": [
+    "zucchin"
+   ],
    "manca": [
     "Zucchine"
    ]
@@ -619,6 +649,9 @@
    "t": "Spaghetti con olive, acciughe e pomodoro",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "oliv"
+   ],
    "manca": [
     "Olive"
    ]
@@ -627,6 +660,10 @@
    "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
    "casa": true,
    "tipologia": "Antipasti",
+   "k": [
+    "zucchin",
+    "ment"
+   ],
    "manca": [
     "Zucchine",
     "Menta fresca"
@@ -636,6 +673,10 @@
    "t": "Guacamole su pane tostato",
    "casa": true,
    "tipologia": "Antipasti",
+   "k": [
+    "avocad",
+    "yogurt"
+   ],
    "manca": [
     "Avocado",
     "Yogurt bianco magro"
@@ -645,6 +686,10 @@
    "t": "Salmone e zucchine al vapore con burro e limone",
    "casa": true,
    "tipologia": "Secondi piatti",
+   "k": [
+    "salmon",
+    "zucchin"
+   ],
    "manca": [
     "Tranci di salmone",
     "Zucchine"
@@ -654,6 +699,10 @@
    "t": "Torta di carote con yogurt",
    "casa": true,
    "tipologia": "Dolci e torte",
+   "k": [
+    "carot",
+    "yogurt"
+   ],
    "manca": [
     "Carota",
     "Yogurt bianco magro"
@@ -663,6 +712,10 @@
    "t": "Zuppa di cipolle gratinata",
    "casa": true,
    "tipologia": "Zuppe",
+   "k": [
+    "michett",
+    "leerdammer"
+   ],
    "manca": [
     "Michette piccole del panettiere",
     "Leerdammer a fette"
@@ -672,6 +725,11 @@
    "t": "Trofie al pesto con patate e fagiolini",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "trofi",
+    "patat",
+    "pest"
+   ],
    "manca": [
     "Trofie fresche",
     "Patate",
@@ -682,6 +740,11 @@
    "t": "Yogurt al curry con cetrioli e carote",
    "casa": true,
    "tipologia": "Antipasti",
+   "k": [
+    "yogurt",
+    "cetriol",
+    "carot"
+   ],
    "manca": [
     "Yogurt bianco magro",
     "Cetriolo",
@@ -692,6 +755,12 @@
    "t": "Minestrone di verdure con pasta",
    "casa": true,
    "tipologia": "Zuppe",
+   "k": [
+    "zucchin",
+    "carot",
+    "patat",
+    "cavol"
+   ],
    "manca": [
     "Zucchine",
     "Carota",
@@ -703,6 +772,12 @@
    "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [
+    "pizzoccher",
+    "patat",
+    "cavol",
+    "scamorz"
+   ],
    "manca": [
     "Pizzoccheri della Valtellina I.G.P.",
     "Patate",
@@ -714,18 +789,23 @@
    "t": "Pollo al limone con piselli e pancetta croccante",
    "casa": false,
    "tipologia": "Secondi piatti",
+   "k": [],
    "manca": []
   },
   {
    "t": "Tartine con crema di tonno, bottarga e limone",
    "casa": false,
    "tipologia": "Antipasti",
+   "k": [],
    "manca": []
   },
   {
    "t": "Castagnaccio",
    "casa": false,
    "tipologia": "Dolci e torte",
+   "k": [
+    "pinol"
+   ],
    "manca": [
     "Pinoli"
    ]
@@ -734,6 +814,9 @@
    "t": "Churros con zucchero e cannella",
    "casa": false,
    "tipologia": "Dolci e torte",
+   "k": [
+    "nutell"
+   ],
    "manca": [
     "Nutella"
    ]
@@ -742,6 +825,9 @@
    "t": "Gamberi saltati con burro chiarificato, aglio e limone",
    "casa": false,
    "tipologia": "Antipasti",
+   "k": [
+    "gamber"
+   ],
    "manca": [
     "Gamberi interi"
    ]
@@ -750,6 +836,9 @@
    "t": "Pollo marinato al forno con soia, miele, paprika e limone",
    "casa": false,
    "tipologia": "Secondi piatti",
+   "k": [
+    "cosc"
+   ],
    "manca": [
     "Cosce di pollo disossate"
    ]
@@ -758,6 +847,9 @@
    "t": "Pomodorini e mozzarella con olio e scorza di limone",
    "casa": false,
    "tipologia": "Antipasti",
+   "k": [
+    "mozzarell"
+   ],
    "manca": [
     "Mozzarella campana"
    ]
@@ -766,6 +858,9 @@
    "t": "Risotto alla crema di cavolfiore con il fondo del pollo marinato",
    "casa": false,
    "tipologia": "Primi piatti",
+   "k": [
+    "fond"
+   ],
    "manca": [
     "Fondo del pollo marinato"
    ]
@@ -774,6 +869,9 @@
    "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
    "casa": false,
    "tipologia": "Secondi piatti",
+   "k": [
+    "patat"
+   ],
    "manca": [
     "Patate"
    ]
@@ -782,6 +880,10 @@
    "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
    "casa": false,
    "tipologia": "Antipasti",
+   "k": [
+    "zucchin",
+    "ment"
+   ],
    "manca": [
     "Zucchine",
     "Menta fresca"
@@ -791,6 +893,10 @@
    "t": "Guacamole su cracker con prosciutto crudo",
    "casa": false,
    "tipologia": "Antipasti",
+   "k": [
+    "avocad",
+    "prosciutt"
+   ],
    "manca": [
     "Avocado",
     "Prosciutto crudo"
@@ -800,6 +906,10 @@
    "t": "Pasta gratinata al forno",
    "casa": false,
    "tipologia": "Primi piatti",
+   "k": [
+    "ragù",
+    "scamorz"
+   ],
    "manca": [
     "Ragù di una cliente di Stefania",
     "Scamorza Vallelata"
@@ -809,6 +919,10 @@
    "t": "Torta di ricotta e cioccolato Ovomaltina",
    "casa": false,
    "tipologia": "Dolci e torte",
+   "k": [
+    "ricott",
+    "cioccolat"
+   ],
    "manca": [
     "Ricotta",
     "Cioccolato Ovomaltina"
@@ -818,6 +932,11 @@
    "t": "Straccetti di pollo e cavolo saltati alla cinese",
    "casa": false,
    "tipologia": "Secondi piatti",
+   "k": [
+    "poll",
+    "cavol",
+    "carot"
+   ],
    "manca": [
     "Pollo",
     "Cavolo cappuccio",
@@ -828,6 +947,12 @@
    "t": "Risotto con peperoni, scamorza e speck",
    "casa": false,
    "tipologia": "Primi piatti",
+   "k": [
+    "peperon",
+    "scamorz",
+    "speck",
+    "vegetal"
+   ],
    "manca": [
     "Peperoni gialli",
     "Scamorza Vallelata",
