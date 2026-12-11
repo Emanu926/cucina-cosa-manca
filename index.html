@@ -142,7 +142,8 @@
 
   function quando(s) {
     const [d, h] = s.split(' '); const [y, m, g] = d.split('-');
-    return 'Aggiornato il ' + g + '/' + m + '/' + y + ' alle ' + h;
+    // la data e' quella dei DATI (dispensa e ricette), non dell'app: per questo c'e' anche il numero di versione dell'app
+    return 'Dispensa aggiornata il ' + g + '/' + m + '/' + y + ' alle ' + h + ' · app versione ' + VERSIONE;
   }
 
   function visibili() {
@@ -332,7 +333,7 @@
     salva('stato', stato);
   }, true);
   // l'app si aggiorna da sola: se su GitHub c'e' una versione piu' nuova di questa pagina, si ricarica (una volta)
-  const VERSIONE = '4';
+  const VERSIONE = '5';
   async function controllaVersione() {
     try {
       const r = await fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' });
