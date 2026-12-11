@@ -153,7 +153,7 @@
   function voce(a) {
     const preso = presi.chiavi.includes(a.k);
     const casa = a.piatti.filter(p => p.casa).length;
-    // tutta la riga apre il pop-up dell'ingrediente (12/12/2026: niente si sposta piu', niente × nella riga)
+    // tutta la riga apre il pop-up dell'ingrediente (11/12/2026: niente si sposta piu', niente × nella riga)
     return '<li class="' + (preso ? 'preso ' : '') + (a.lieve ? 'lieve' : '') + '" data-art="' + esc(a.k) + '">' +
       '<span class="spunta">' + (preso ? '✓' : '') + '</span>' +
       '<div class="corpo"><div class="cosa">' + esc(a.nome) + (a.piatti.length > 1 ? '<span class="n">' + a.piatti.length + ' piatti</span>' : '') + '</div>' +
@@ -225,7 +225,7 @@
   const LEGENDA = '<p class="intro leg">Accanto a ogni piatto: <b class="ok">✓</b> basta questa cosa per farlo · ' +
                   '<b class="piu">+2</b> mancano altre 2 cose. Tocca la riga per vedere tutto.</p>';
 
-  // ordine fisso: le cose prese restano al loro posto (12/12/2026)
+  // ordine fisso: le cose prese restano al loro posto (11/12/2026)
   function ordina(lista) {
     return lista.slice().sort((x, y) => (x.lieve - y.lieve) || x.nome.localeCompare(y.nome, 'it'));
   }
