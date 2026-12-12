@@ -28,8 +28,10 @@ la spesa.
 ## Come si aggiorna
 - **Dati:** `Cucina\app_mancanti.py` (stesso confronto ricette/dispensa di `mancanti.py`) scrive `dati.json`.
   Parte da solo alla fine di `genera_sito.py`. Se il contenuto non cambia, la data resta quella vecchia.
-- **Pubblicazione automatica solo dal fisso grande** (lì ci sono git, GitHub CLI e il login di Emanuele, fatto
-  l'11/12/2026): `app_mancanti.py` fa commit + push da solo. Dagli altri PC i dati si rifanno solo in locale.
+- **Pubblicazione dal fisso grande** (lì ci sono git, GitHub CLI e il login di Emanuele, fatto
+  l'11/12/2026): `app_mancanti.py` fa commit + push da solo, quando il PC è acceso. **Dal 12/12/2026 pubblica
+  anche il Lenovo, ogni 10 minuti** (vedi sezione sotto). Dal portatile i dati si rifanno solo in locale e
+  vengono pubblicati dal Lenovo.
 - **Ingrediente senza reparto** → finisce in «Altro» e lo script lo dice: aggiungerne la radice in `REPARTI`
   dentro `app_mancanti.py`.
 - **Modifiche all'app (index.html):** alzare insieme `VERSIONE` in index.html, `versione.txt` e `CACHE` in sw.js.
@@ -37,6 +39,24 @@ la spesa.
   e, se è cambiato, svuota le copie e si ricarica da sola. I soli dati non ne hanno bisogno.
 - Prova in locale: `python -m http.server 8765 --directory "App mancanti"` e Chrome su 127.0.0.1:8765.
 - Copiando la Cucina su Drive escludere la cartella `.git` di `App mancanti` (robocopy `/XD .git`).
+
+## Pubblicazione dal Lenovo (dal 12/12/2026, LENOVO-EMANUELE, sempre acceso)
+Voluta da Emanuele: non deve più accendere il fisso grande per vedere l'app aggiornata.
+- **Clone git (solo appoggio, fuori da Drive):** `C:\Lenovo-git\cucina-cosa-manca`. La verità resta questa
+  cartella di Drive; il clone viene riallineato a GitHub a ogni giro (`fetch` + `reset --hard origin/main`).
+- **Script:** `C:\Lenovo-git\pubblica-cosa-manca.ps1`. Copia da Drive solo i 9 file dell'app (dati.json,
+  index.html, sw.js, manifest.webmanifest, versione.txt, 3 icone, LEGGIMI.md); se git vede differenze fa commit
+  «Aggiornamento dati <data ora> (Lenovo)» e push, altrimenti non fa niente. Non pubblica se dati.json su Drive non
+  è un JSON valido (sincronizzazione a metà). Se il push è rifiutato (il fisso grande ha pubblicato nel
+  frattempo) rifà fetch + reset + copia e riprova una volta. Non modifica nulla su Drive.
+- **Attività pianificata:** `Cucina-PubblicaCosaManca`, ogni 10 minuti, nascosta (lanciatore
+  `C:\Lenovo-git\avvia-pubblica-nascosto.vbs`), utente interattivo come le altre attività del Lenovo.
+- **Diario:** `C:\Lenovo-git\pubblica-cosa-manca.log` (ultime 500 righe, una riga per giro: «pubblicato»,
+  «niente da pubblicare» o «ERRORE …»).
+- **Accesso GitHub:** GitHub CLI (`gh`) installata con winget, login fatto da Emanuele con codice su
+  github.com/login/device (account Emanu926); git usa quel login (`gh auth setup-git`). Se un giorno nel diario
+  compare «could not read Username» il login è scaduto: rifare `gh auth login --web`.
+- **Prova del 12/12/2026:** pubblicato; il campo `aggiornato` online coincideva con quello di Drive.
 
 ## Storia (11/12/2026, tutto in una sera)
 1. Prima versione: per reparto / più utili / piatto per piatto; cerchio = presa, × = nascondi.
