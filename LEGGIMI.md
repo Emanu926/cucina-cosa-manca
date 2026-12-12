@@ -29,9 +29,9 @@ la spesa.
 - **Dati:** `Cucina\app_mancanti.py` (stesso confronto ricette/dispensa di `mancanti.py`) scrive `dati.json`.
   Parte da solo alla fine di `genera_sito.py`. Se il contenuto non cambia, la data resta quella vecchia.
 - **Pubblicazione dal fisso grande** (lì ci sono git, GitHub CLI e il login di Emanuele, fatto
-  l'11/12/2026): `app_mancanti.py` fa commit + push da solo, quando il PC è acceso. **Dal 12/12/2026 pubblica
-  anche il Lenovo, ogni 10 minuti** (vedi sezione sotto). Dal portatile i dati si rifanno solo in locale e
-  vengono pubblicati dal Lenovo.
+  l'11/12/2026): `app_mancanti.py` fa commit + push da solo. **Dal 12/12/2026 pubblica anche il Lenovo, ma solo
+  quando si rigenera il sito** (vedi sezione sotto), non a intervalli. Dal portatile i dati si rifanno solo in
+  locale.
 - **Ingrediente senza reparto** → finisce in «Altro» e lo script lo dice: aggiungerne la radice in `REPARTI`
   dentro `app_mancanti.py`.
 - **Modifiche all'app (index.html):** alzare insieme `VERSIONE` in index.html, `versione.txt` e `CACHE` in sw.js.
@@ -41,22 +41,23 @@ la spesa.
 - Copiando la Cucina su Drive escludere la cartella `.git` di `App mancanti` (robocopy `/XD .git`).
 
 ## Pubblicazione dal Lenovo (dal 12/12/2026, LENOVO-EMANUELE, sempre acceso)
-Voluta da Emanuele: non deve più accendere il fisso grande per vedere l'app aggiornata.
-- **Clone git (solo appoggio, fuori da Drive):** `C:\Lenovo-git\cucina-cosa-manca`. La verità resta questa
-  cartella di Drive; il clone viene riallineato a GitHub a ogni giro (`fetch` + `reset --hard origin/main`).
-- **Script:** `C:\Lenovo-git\pubblica-cosa-manca.ps1`. Copia da Drive solo i 9 file dell'app (dati.json,
-  index.html, sw.js, manifest.webmanifest, versione.txt, 3 icone, LEGGIMI.md); se git vede differenze fa commit
-  «Aggiornamento dati <data ora> (Lenovo)» e push, altrimenti non fa niente. Non pubblica se dati.json su Drive non
-  è un JSON valido (sincronizzazione a metà). Se il push è rifiutato (il fisso grande ha pubblicato nel
-  frattempo) rifà fetch + reset + copia e riprova una volta. Non modifica nulla su Drive.
-- **Attività pianificata:** `Cucina-PubblicaCosaManca`, ogni 10 minuti, nascosta (lanciatore
-  `C:\Lenovo-git\avvia-pubblica-nascosto.vbs`), utente interattivo come le altre attività del Lenovo.
-- **Diario:** `C:\Lenovo-git\pubblica-cosa-manca.log` (ultime 500 righe, una riga per giro: «pubblicato»,
-  «niente da pubblicare» o «ERRORE …»).
-- **Accesso GitHub:** GitHub CLI (`gh`) installata con winget, login fatto da Emanuele con codice su
-  github.com/login/device (account Emanu926); git usa quel login (`gh auth setup-git`). Se un giorno nel diario
-  compare «could not read Username» il login è scaduto: rifare `gh auth login --web`.
-- **Prova del 12/12/2026:** pubblicato; il campo `aggiornato` online coincideva con quello di Drive.
+Voluta da Emanuele: non deve più accendere il fisso grande per vedere l'app aggiornata. **Si pubblica solo quando
+si aggiorna la spesa e si rigenera il sito** (anche chiedendolo dall'iPhone), non a intervalli («ogni 10 minuti è
+assurdo»: la prima versione con attività pianificata ogni 10 minuti è stata scartata e rimossa il 12/12/2026).
+- **Come funziona:** `Cucina\app_mancanti.py` parte da solo alla fine di `genera_sito.py`; se trova il clone git in
+  `C:\git\cucina-cosa-manca` ci copia i file dell'app, fa commit e push. A fine corsa scrive «pubblicata online» o
+  «online gia' aggiornata». Dopo ogni aggiornamento della spesa Claude controlla che dica «pubblicata online»; se no
+  lo dice a Emanuele.
+- **Clone git (solo appoggio, fuori da Drive):** `C:\git\cucina-cosa-manca` sul Lenovo. Su Drive non ci deve mai
+  essere `.git`.
+- **Non si usano più** (restano su disco, ignorarli): `C:\Lenovo-git\pubblica-cosa-manca.ps1`, il suo diario
+  `pubblica-cosa-manca.log` e `avvia-pubblica-nascosto.vbs`. L'attività `Cucina-PubblicaCosaManca` è stata eliminata.
+- **Accesso GitHub:** GitHub CLI (`gh`) installata con winget; login fatto da Emanuele con il codice di 8 caratteri su
+  github.com/login/device (account Emanu926), poi `gh auth setup-git`. Mai la finestra di Git Credential Manager (in
+  remoto si blocca). Se il push fallisce con «could not read Username» il login è scaduto: rifare
+  `gh auth login --web` + `gh auth setup-git`.
+- **Prova del 12/12/2026:** `python app_mancanti.py` dalla cartella Cucina su Drive → «pubblicata online»; il campo
+  `aggiornato` online coincideva con quello di `dati.json` su Drive.
 
 ## Storia (11/12/2026, tutto in una sera)
 1. Prima versione: per reparto / più utili / piatto per piatto; cerchio = presa, × = nascondi.

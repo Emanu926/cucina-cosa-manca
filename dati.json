@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-12 15:55",
+ "aggiornato": "2026-12-12 18:19",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -60,34 +60,6 @@
     {
      "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
      "casa": true
-    }
-   ]
-  },
-  {
-   "k": "patat",
-   "nome": "Patate",
-   "reparto": "Frutta e verdura",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Minestrone di verdure con pasta",
-     "casa": true
-    },
-    {
-     "t": "Patate al forno al vapore",
-     "casa": true
-    },
-    {
-     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
-     "casa": true
-    },
-    {
-     "t": "Trofie al pesto con patate e fagiolini",
-     "casa": true
-    },
-    {
-     "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
-     "casa": false
     }
    ]
   },
@@ -396,9 +368,23 @@
    "manca": []
   },
   {
+   "t": "Minestrone di verdure con pasta",
+   "casa": true,
+   "tipologia": "Zuppe",
+   "k": [],
+   "manca": []
+  },
+  {
    "t": "Pasta al pomodoro Terazzi",
    "casa": true,
    "tipologia": "Primi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Patate al forno al vapore",
+   "casa": true,
+   "tipologia": "Contorni",
    "k": [],
    "manca": []
   },
@@ -432,17 +418,6 @@
    ],
    "manca": [
     "Menta fresca"
-   ]
-  },
-  {
-   "t": "Minestrone di verdure con pasta",
-   "casa": true,
-   "tipologia": "Zuppe",
-   "k": [
-    "patat"
-   ],
-   "manca": [
-    "Patate"
    ]
   },
   {
@@ -490,14 +465,14 @@
    ]
   },
   {
-   "t": "Patate al forno al vapore",
+   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
    "casa": true,
-   "tipologia": "Contorni",
+   "tipologia": "Primi piatti",
    "k": [
-    "patat"
+    "pizzoccher"
    ],
    "manca": [
-    "Patate"
+    "Pizzoccheri della Valtellina I.G.P."
    ]
   },
   {
@@ -558,16 +533,16 @@
    ]
   },
   {
-   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+   "t": "Trofie al pesto con patate e fagiolini",
    "casa": true,
    "tipologia": "Primi piatti",
    "k": [
-    "pizzoccher",
-    "patat"
+    "trofi",
+    "pest"
    ],
    "manca": [
-    "Pizzoccheri della Valtellina I.G.P.",
-    "Patate"
+    "Trofie fresche",
+    "Pesto alla genovese"
    ]
   },
   {
@@ -597,21 +572,6 @@
    ]
   },
   {
-   "t": "Trofie al pesto con patate e fagiolini",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [
-    "trofi",
-    "patat",
-    "pest"
-   ],
-   "manca": [
-    "Trofie fresche",
-    "Patate",
-    "Pesto alla genovese"
-   ]
-  },
-  {
    "t": "Pollo al limone con piselli e pancetta croccante",
    "casa": false,
    "tipologia": "Secondi piatti",
@@ -622,6 +582,13 @@
    "t": "Pomodorini e mozzarella con olio e scorza di limone",
    "casa": false,
    "tipologia": "Antipasti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
+   "casa": false,
+   "tipologia": "Secondi piatti",
    "k": [],
    "manca": []
   },
@@ -729,17 +696,6 @@
    ],
    "manca": [
     "Brodo vegetale"
-   ]
-  },
-  {
-   "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
-   "casa": false,
-   "tipologia": "Secondi piatti",
-   "k": [
-    "patat"
-   ],
-   "manca": [
-    "Patate"
    ]
   },
   {
