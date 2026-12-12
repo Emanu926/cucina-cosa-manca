@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11 19:11",
+ "aggiornato": "2026-12-12 15:55",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -36,58 +36,6 @@
     {
      "t": "Pasta al pomodoro Terazzi",
      "casa": true
-    }
-   ]
-  },
-  {
-   "k": "carot",
-   "nome": "Carota",
-   "reparto": "Frutta e verdura",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Minestrone di verdure con pasta",
-     "casa": true
-    },
-    {
-     "t": "Torta di carote con yogurt",
-     "casa": true
-    },
-    {
-     "t": "Yogurt al curry con cetrioli e carote",
-     "casa": true
-    },
-    {
-     "t": "Straccetti di pollo e cavolo saltati alla cinese",
-     "casa": false
-    }
-   ]
-  },
-  {
-   "k": "cavol",
-   "nome": "Cavolo cappuccio",
-   "reparto": "Frutta e verdura",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
-     "casa": true
-    },
-    {
-     "t": "Minestrone di verdure con pasta",
-     "casa": true
-    },
-    {
-     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
-     "casa": true
-    },
-    {
-     "t": "Salsiccia e cavolo cappuccio stufati",
-     "casa": true
-    },
-    {
-     "t": "Straccetti di pollo e cavolo saltati alla cinese",
-     "casa": false
     }
    ]
   },
@@ -144,18 +92,6 @@
    ]
   },
   {
-   "k": "peperon",
-   "nome": "Peperoni gialli",
-   "reparto": "Frutta e verdura",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Risotto con peperoni, scamorza e speck",
-     "casa": false
-    }
-   ]
-  },
-  {
    "k": "zucc",
    "nome": "Zucca",
    "reparto": "Frutta e verdura",
@@ -163,30 +99,6 @@
    "piatti": [
     {
      "t": "Pasta con zucca e salsiccia",
-     "casa": true
-    }
-   ]
-  },
-  {
-   "k": "zucchin",
-   "nome": "Zucchine",
-   "reparto": "Frutta e verdura",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
-     "casa": true
-    },
-    {
-     "t": "Minestrone di verdure con pasta",
-     "casa": true
-    },
-    {
-     "t": "Salmone e zucchine al vapore con burro e limone",
-     "casa": true
-    },
-    {
-     "t": "Schiacciata veloce alle zucchine",
      "casa": true
     }
    ]
@@ -223,30 +135,6 @@
    "piatti": [
     {
      "t": "Straccetti di pollo e cavolo saltati alla cinese",
-     "casa": false
-    }
-   ]
-  },
-  {
-   "k": "prosciutt",
-   "nome": "Prosciutto crudo",
-   "reparto": "Carne e salumi",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Guacamole su cracker con prosciutto crudo",
-     "casa": false
-    }
-   ]
-  },
-  {
-   "k": "speck",
-   "nome": "Speck a fettine tonde",
-   "reparto": "Carne e salumi",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Risotto con peperoni, scamorza e speck",
      "casa": false
     }
    ]
@@ -312,18 +200,6 @@
    ]
   },
   {
-   "k": "mozzarell",
-   "nome": "Mozzarella campana",
-   "reparto": "Latticini e uova",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pomodorini e mozzarella con olio e scorza di limone",
-     "casa": false
-    }
-   ]
-  },
-  {
    "k": "ricott",
    "nome": "Ricotta",
    "reparto": "Latticini e uova",
@@ -335,26 +211,6 @@
     },
     {
      "t": "Torta di ricotta e cioccolato Ovomaltina",
-     "casa": false
-    }
-   ]
-  },
-  {
-   "k": "scamorz",
-   "nome": "Scamorza Vallelata",
-   "reparto": "Latticini e uova",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
-     "casa": true
-    },
-    {
-     "t": "Pasta gratinata al forno",
-     "casa": false
-    },
-    {
-     "t": "Risotto con peperoni, scamorza e speck",
      "casa": false
     }
    ]
@@ -533,6 +389,13 @@
    "manca": []
   },
   {
+   "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
+   "casa": true,
+   "tipologia": "Zuppe",
+   "k": [],
+   "manca": []
+  },
+  {
    "t": "Pasta al pomodoro Terazzi",
    "casa": true,
    "tipologia": "Primi piatti",
@@ -547,14 +410,39 @@
    "manca": []
   },
   {
-   "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
+   "t": "Salsiccia e cavolo cappuccio stufati",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Schiacciata veloce alle zucchine",
+   "casa": true,
+   "tipologia": "Torte salate e schiacciate",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+   "casa": true,
+   "tipologia": "Antipasti",
+   "k": [
+    "ment"
+   ],
+   "manca": [
+    "Menta fresca"
+   ]
+  },
+  {
+   "t": "Minestrone di verdure con pasta",
    "casa": true,
    "tipologia": "Zuppe",
    "k": [
-    "cavol"
+    "patat"
    ],
    "manca": [
-    "Cavolo cappuccio"
+    "Patate"
    ]
   },
   {
@@ -624,25 +512,14 @@
    ]
   },
   {
-   "t": "Salsiccia e cavolo cappuccio stufati",
+   "t": "Salmone e zucchine al vapore con burro e limone",
    "casa": true,
    "tipologia": "Secondi piatti",
    "k": [
-    "cavol"
+    "salmon"
    ],
    "manca": [
-    "Cavolo cappuccio"
-   ]
-  },
-  {
-   "t": "Schiacciata veloce alle zucchine",
-   "casa": true,
-   "tipologia": "Torte salate e schiacciate",
-   "k": [
-    "zucchin"
-   ],
-   "manca": [
-    "Zucchine"
+    "Tranci di salmone"
    ]
   },
   {
@@ -657,16 +534,14 @@
    ]
   },
   {
-   "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+   "t": "Torta di carote con yogurt",
    "casa": true,
-   "tipologia": "Antipasti",
+   "tipologia": "Dolci e torte",
    "k": [
-    "zucchin",
-    "ment"
+    "yogurt"
    ],
    "manca": [
-    "Zucchine",
-    "Menta fresca"
+    "Yogurt bianco magro"
    ]
   },
   {
@@ -683,29 +558,29 @@
    ]
   },
   {
-   "t": "Salmone e zucchine al vapore con burro e limone",
+   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
    "casa": true,
-   "tipologia": "Secondi piatti",
+   "tipologia": "Primi piatti",
    "k": [
-    "salmon",
-    "zucchin"
+    "pizzoccher",
+    "patat"
    ],
    "manca": [
-    "Tranci di salmone",
-    "Zucchine"
+    "Pizzoccheri della Valtellina I.G.P.",
+    "Patate"
    ]
   },
   {
-   "t": "Torta di carote con yogurt",
+   "t": "Yogurt al curry con cetrioli e carote",
    "casa": true,
-   "tipologia": "Dolci e torte",
+   "tipologia": "Antipasti",
    "k": [
-    "carot",
-    "yogurt"
+    "yogurt",
+    "cetriol"
    ],
    "manca": [
-    "Carota",
-    "Yogurt bianco magro"
+    "Yogurt bianco magro",
+    "Cetriolo"
    ]
   },
   {
@@ -737,58 +612,16 @@
    ]
   },
   {
-   "t": "Yogurt al curry con cetrioli e carote",
-   "casa": true,
-   "tipologia": "Antipasti",
-   "k": [
-    "yogurt",
-    "cetriol",
-    "carot"
-   ],
-   "manca": [
-    "Yogurt bianco magro",
-    "Cetriolo",
-    "Carota"
-   ]
-  },
-  {
-   "t": "Minestrone di verdure con pasta",
-   "casa": true,
-   "tipologia": "Zuppe",
-   "k": [
-    "zucchin",
-    "carot",
-    "patat",
-    "cavol"
-   ],
-   "manca": [
-    "Zucchine",
-    "Carota",
-    "Patate",
-    "Cavolo cappuccio"
-   ]
-  },
-  {
-   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [
-    "pizzoccher",
-    "patat",
-    "cavol",
-    "scamorz"
-   ],
-   "manca": [
-    "Pizzoccheri della Valtellina I.G.P.",
-    "Patate",
-    "Cavolo cappuccio",
-    "Scamorza Vallelata"
-   ]
-  },
-  {
    "t": "Pollo al limone con piselli e pancetta croccante",
    "casa": false,
    "tipologia": "Secondi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Pomodorini e mozzarella con olio e scorza di limone",
+   "casa": false,
+   "tipologia": "Antipasti",
    "k": [],
    "manca": []
   },
@@ -798,6 +631,17 @@
    "tipologia": "Antipasti",
    "k": [],
    "manca": []
+  },
+  {
+   "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "k": [
+    "ment"
+   ],
+   "manca": [
+    "Menta fresca"
+   ]
   },
   {
    "t": "Castagnaccio",
@@ -833,6 +677,28 @@
    ]
   },
   {
+   "t": "Guacamole su cracker con prosciutto crudo",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "k": [
+    "avocad"
+   ],
+   "manca": [
+    "Avocado"
+   ]
+  },
+  {
+   "t": "Pasta gratinata al forno",
+   "casa": false,
+   "tipologia": "Primi piatti",
+   "k": [
+    "ragù"
+   ],
+   "manca": [
+    "Ragù di una cliente di Stefania"
+   ]
+  },
+  {
    "t": "Pollo marinato al forno con soia, miele, paprika e limone",
    "casa": false,
    "tipologia": "Secondi piatti",
@@ -841,17 +707,6 @@
    ],
    "manca": [
     "Cosce di pollo disossate"
-   ]
-  },
-  {
-   "t": "Pomodorini e mozzarella con olio e scorza di limone",
-   "casa": false,
-   "tipologia": "Antipasti",
-   "k": [
-    "mozzarell"
-   ],
-   "manca": [
-    "Mozzarella campana"
    ]
   },
   {
@@ -866,6 +721,17 @@
    ]
   },
   {
+   "t": "Risotto con peperoni, scamorza e speck",
+   "casa": false,
+   "tipologia": "Primi piatti",
+   "k": [
+    "vegetal"
+   ],
+   "manca": [
+    "Brodo vegetale"
+   ]
+  },
+  {
    "t": "Rösti al forno con uovo all’occhio di bue e pancetta",
    "casa": false,
    "tipologia": "Secondi piatti",
@@ -877,42 +743,14 @@
    ]
   },
   {
-   "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+   "t": "Straccetti di pollo e cavolo saltati alla cinese",
    "casa": false,
-   "tipologia": "Antipasti",
+   "tipologia": "Secondi piatti",
    "k": [
-    "zucchin",
-    "ment"
+    "poll"
    ],
    "manca": [
-    "Zucchine",
-    "Menta fresca"
-   ]
-  },
-  {
-   "t": "Guacamole su cracker con prosciutto crudo",
-   "casa": false,
-   "tipologia": "Antipasti",
-   "k": [
-    "avocad",
-    "prosciutt"
-   ],
-   "manca": [
-    "Avocado",
-    "Prosciutto crudo"
-   ]
-  },
-  {
-   "t": "Pasta gratinata al forno",
-   "casa": false,
-   "tipologia": "Primi piatti",
-   "k": [
-    "ragù",
-    "scamorz"
-   ],
-   "manca": [
-    "Ragù di una cliente di Stefania",
-    "Scamorza Vallelata"
+    "Pollo"
    ]
   },
   {
@@ -926,38 +764,6 @@
    "manca": [
     "Ricotta",
     "Cioccolato Ovomaltina"
-   ]
-  },
-  {
-   "t": "Straccetti di pollo e cavolo saltati alla cinese",
-   "casa": false,
-   "tipologia": "Secondi piatti",
-   "k": [
-    "poll",
-    "cavol",
-    "carot"
-   ],
-   "manca": [
-    "Pollo",
-    "Cavolo cappuccio",
-    "Carota"
-   ]
-  },
-  {
-   "t": "Risotto con peperoni, scamorza e speck",
-   "casa": false,
-   "tipologia": "Primi piatti",
-   "k": [
-    "peperon",
-    "scamorz",
-    "speck",
-    "vegetal"
-   ],
-   "manca": [
-    "Peperoni gialli",
-    "Scamorza Vallelata",
-    "Speck a fettine tonde",
-    "Brodo vegetale"
    ]
   }
  ],
