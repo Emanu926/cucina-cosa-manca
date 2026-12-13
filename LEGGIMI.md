@@ -1,6 +1,23 @@
-# App "Cosa manca" (Terazzi's Kitchen)
+# App "Terazzi's Kitchen" (prima "Cosa manca")
 
-Creata l'11/12/2026 sul fisso grande (DT-MATTEO), voluta da Emanuele. **Online, versione 7.**
+Creata l'11/12/2026 sul fisso grande (DT-MATTEO), voluta da Emanuele. **Online, versione 8.**
+
+## Dal 13/12/2026: Terazzi's Kitchen (versione 8)
+Deciso da Emanuele: UNA sola app (non due), stesso indirizzo e stesso repository, nome e icona del sito.
+- `index.html` = pagina iniziale con 4 pulsanti: Piatti della casa, In casa, Nuove ricette, Cosa manca.
+- `manca.html` = la vecchia app «Cosa manca» (prima era index.html), con «‹» per tornare alla pagina iniziale.
+- `Piatti della casa\`, `Nuove ricette\`, `In casa.html` = COPIE delle pagine del sito fatte da `Cucina\app_ricette.py`
+  (chiamato da `app_mancanti.genera()`): toglie i link verso le pagine escluse, aggiunge «Cosa manca» al menu,
+  in «In casa» lascia solo l'ultimo aggiornamento. **Non modificarle a mano**: si rifanno a ogni rigenerazione.
+- **Fuori dall'app per scelta di Emanuele:** Vini (il vino è già nelle schede), Scelti da Stefania, Bacheca del
+  giorno, Manuali, Da provare, Lista della spesa, Spunta prodotti.
+- `sw.js` è SCRITTO da `app_ricette.py` (elenco di tutte le pagine per l'uso senza segnale); per cambiare versione
+  alzare `VERSIONE` in `app_ricette.py`, `index.html`, `manca.html` e `versione.txt`.
+- Icona = logo del sito (`Logo Terazzi's Kitchen.svg`, fotografato con Chrome headless a 512 px).
+- Sull'iPhone il nome sotto l'icona resta quello vecchio finché non si toglie l'icona e la si rimette da Safari.
+- Dal Lenovo la pubblicazione ora copia a specchio anche le sottocartelle (prima copiava solo i file).
+
+## Prima del 13/12/2026 (app «Cosa manca»)
 Indirizzo: **https://emanu926.github.io/cucina-cosa-manca/** (repository pubblico Emanu926/cucina-cosa-manca, GitHub Pages).
 
 ## Cos'è

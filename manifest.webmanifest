@@ -1,7 +1,7 @@
 {
-  "name": "Cosa manca — Terazzi's Kitchen",
-  "short_name": "Cosa manca",
-  "description": "Le cose che mancano in casa per fare i Piatti della casa, divise per reparto.",
+  "name": "Terazzi's Kitchen",
+  "short_name": "Terazzi's Kitchen",
+  "description": "La cucina di casa: Piatti della casa, In casa, Nuove ricette e Cosa manca.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
