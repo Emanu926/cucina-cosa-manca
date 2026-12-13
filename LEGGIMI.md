@@ -16,6 +16,10 @@ Deciso da Emanuele: UNA sola app (non due), stesso indirizzo e stesso repository
 - Icona = logo del sito (`Logo Terazzi's Kitchen.svg`, fotografato con Chrome headless a 512 px).
 - Sull'iPhone il nome sotto l'icona resta quello vecchio finché non si toglie l'icona e la si rimette da Safari.
 - Dal Lenovo la pubblicazione ora copia a specchio anche le sottocartelle (prima copiava solo i file).
+- **Pagina grigia sull'iPhone (13/12/2026):** dopo il passaggio alla v8 la pagina restava grigia finché era aperta la
+  vecchia «Cosa manca»; chiusa quella, è partita. Prima di una versione nuova: chiudere l'app vecchia sul telefono.
+  (Era stata preparata una v9 senza service worker: NON pubblicata, scartata.)
+- `.nojekyll` nel repository: GitHub pubblica i file così come sono (la prima pubblicazione era andata in tempo scaduto).
 
 ## Prima del 13/12/2026 (app «Cosa manca»)
 Indirizzo: **https://emanu926.github.io/cucina-cosa-manca/** (repository pubblico Emanu926/cucina-cosa-manca, GitHub Pages).
