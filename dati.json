@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14 21:47",
+ "aggiornato": "2026-12-14 21:48",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -352,6 +352,18 @@
    ]
   },
   {
+   "k": "puntarell",
+   "nome": "Puntarelle pulite",
+   "reparto": "Altro",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pasta con puntarelle e alici",
+     "casa": true
+    }
+   ]
+  },
+  {
    "k": "fond",
    "nome": "Fondo del pollo marinato",
    "reparto": "Non si comprano",
@@ -393,13 +405,6 @@
   },
   {
    "t": "Pasta al pomodoro Terazzi",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [],
-   "manca": []
-  },
-  {
-   "t": "Pasta con puntarelle e alici",
    "casa": true,
    "tipologia": "Primi piatti",
    "k": [],
@@ -475,6 +480,17 @@
    ],
    "manca": [
     "Carapaci di gambero congelati"
+   ]
+  },
+  {
+   "t": "Pasta con puntarelle e alici",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "k": [
+    "puntarell"
+   ],
+   "manca": [
+    "Puntarelle pulite"
    ]
   },
   {
