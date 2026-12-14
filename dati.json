@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14 18:29",
+ "aggiornato": "2026-12-14 21:47",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -328,6 +328,18 @@
    ]
   },
   {
+   "k": "senap",
+   "nome": "Senape",
+   "reparto": "Dispensa",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Finocchio e arancia con bottarga",
+     "casa": false
+    }
+   ]
+  },
+  {
    "k": "vin",
    "nome": "Vino bianco o Metodo Classico",
    "reparto": "Dispensa",
@@ -381,6 +393,13 @@
   },
   {
    "t": "Pasta al pomodoro Terazzi",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Pasta con puntarelle e alici",
    "casa": true,
    "tipologia": "Primi piatti",
    "k": [],
@@ -646,6 +665,17 @@
    ],
    "manca": [
     "Nutella"
+   ]
+  },
+  {
+   "t": "Finocchio e arancia con bottarga",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "k": [
+    "senap"
+   ],
+   "manca": [
+    "Senape"
    ]
   },
   {

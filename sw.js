@@ -1,6 +1,6 @@
 // Terazzi's Kitchen: l'app si apre anche senza segnale (ultima copia); si chiede sempre prima alla rete.
 // File SCRITTO DA app_ricette.py: non modificarlo a mano.
-const CACHE = 'tk-v8-4b271b';
+const CACHE = 'tk-v8-67bd2f';
 const GUSCIO = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ const GUSCIO = [
   'In%20casa.html',
   'Nuove%20ricette/Antipasti/Antipasti.html',
   'Nuove%20ricette/Antipasti/Carpaccio%20di%20zucchine%20marinate%20con%20limone%20e%20Parmigiano.html',
+  'Nuove%20ricette/Antipasti/Finocchio%20e%20arancia%20con%20bottarga.html',
   'Nuove%20ricette/Antipasti/Gamberi%20saltati%20con%20burro%20chiarificato%2C%20aglio%20e%20limone.html',
   'Nuove%20ricette/Antipasti/Guacamole%20su%20cracker%20con%20prosciutto%20crudo.html',
   'Nuove%20ricette/Antipasti/Pomodorini%20e%20mozzarella%20con%20olio%20e%20scorza%20di%20limone.html',
@@ -43,6 +44,7 @@ const GUSCIO = [
   'Piatti%20della%20casa/Primi%20piatti/Amatriciana.html',
   'Piatti%20della%20casa/Primi%20piatti/Pasta%20al%20fumetto%20di%20carapaci%20con%20pomodorini.html',
   'Piatti%20della%20casa/Primi%20piatti/Pasta%20al%20pomodoro%20Terazzi.html',
+  'Piatti%20della%20casa/Primi%20piatti/Pasta%20con%20puntarelle%20e%20alici.html',
   'Piatti%20della%20casa/Primi%20piatti/Pasta%20con%20zucca%20e%20salsiccia.html',
   'Piatti%20della%20casa/Primi%20piatti/Pasta%20ricotta%20e%20limone.html',
   'Piatti%20della%20casa/Primi%20piatti/Pizzoccheri%20gratinati%20con%20cavolo%20cappuccio%2C%20patate%20e%20scamorza.html',
