@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-12 18:19",
+ "aggiornato": "2026-12-14 18:29",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -84,6 +84,18 @@
     {
      "t": "Pollo marinato al forno con soia, miele, paprika e limone",
      "casa": false
+    }
+   ]
+  },
+  {
+   "k": "guancial",
+   "nome": "Guanciale",
+   "reparto": "Carne e salumi",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Amatriciana",
+     "casa": true
     }
    ]
   },
@@ -354,13 +366,6 @@
  ],
  "piatti": [
   {
-   "t": "Amatriciana",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [],
-   "manca": []
-  },
-  {
    "t": "Minestra di cavolo cappuccio e fagioli con pancetta",
    "casa": true,
    "tipologia": "Zuppe",
@@ -408,6 +413,17 @@
    "tipologia": "Torte salate e schiacciate",
    "k": [],
    "manca": []
+  },
+  {
+   "t": "Amatriciana",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "k": [
+    "guancial"
+   ],
+   "manca": [
+    "Guanciale"
+   ]
   },
   {
    "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
