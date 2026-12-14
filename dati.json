@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14 21:48",
+ "aggiornato": "2026-12-14 21:49",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -59,6 +59,18 @@
    "piatti": [
     {
      "t": "Carpaccio di zucchine marinate con limone e Parmigiano",
+     "casa": true
+    }
+   ]
+  },
+  {
+   "k": "puntarell",
+   "nome": "Puntarelle pulite",
+   "reparto": "Frutta e verdura",
+   "lieve": false,
+   "piatti": [
+    {
+     "t": "Pasta con puntarelle e alici",
      "casa": true
     }
    ]
@@ -347,18 +359,6 @@
    "piatti": [
     {
      "t": "Pasta al fumetto di carapaci con pomodorini",
-     "casa": true
-    }
-   ]
-  },
-  {
-   "k": "puntarell",
-   "nome": "Puntarelle pulite",
-   "reparto": "Altro",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pasta con puntarelle e alici",
      "casa": true
     }
    ]
