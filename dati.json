@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14 21:49",
+ "aggiornato": "2026-12-20 08:56",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -132,18 +132,6 @@
     {
      "t": "Straccetti di pollo e cavolo saltati alla cinese",
      "casa": false
-    }
-   ]
-  },
-  {
-   "k": "carapac",
-   "nome": "Carapaci di gambero congelati",
-   "reparto": "Pesce",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pasta al fumetto di carapaci con pomodorini",
-     "casa": true
     }
    ]
   },
@@ -404,6 +392,13 @@
    "manca": []
   },
   {
+   "t": "Pasta al fumetto di carapaci con pomodorini",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
    "t": "Pasta al pomodoro Terazzi",
    "casa": true,
    "tipologia": "Primi piatti",
@@ -469,17 +464,6 @@
    ],
    "manca": [
     "Orecchie di elefante già panate"
-   ]
-  },
-  {
-   "t": "Pasta al fumetto di carapaci con pomodorini",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [
-    "carapac"
-   ],
-   "manca": [
-    "Carapaci di gambero congelati"
    ]
   },
   {
