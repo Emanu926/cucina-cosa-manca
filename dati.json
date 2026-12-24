@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-21 19:59",
+ "aggiornato": "2026-12-24 14:55",
  "reparti": [
   "Frutta e verdura",
   "Carne e salumi",
@@ -48,18 +48,6 @@
     {
      "t": "Yogurt al curry con cetrioli e carote",
      "casa": true
-    }
-   ]
-  },
-  {
-   "k": "finocchi",
-   "nome": "Finocchio",
-   "reparto": "Frutta e verdura",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Finocchio e arancia con bottarga",
-     "casa": false
     }
    ]
   },
@@ -136,22 +124,6 @@
    ]
   },
   {
-   "k": "pett",
-   "nome": "Petti di pollo",
-   "reparto": "Carne e salumi",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pollo al limone con piselli al burro",
-     "casa": true
-    },
-    {
-     "t": "Pollo al limone con piselli e pancetta croccante",
-     "casa": false
-    }
-   ]
-  },
-  {
    "k": "poll",
    "nome": "Pollo",
    "reparto": "Carne e salumi",
@@ -160,22 +132,6 @@
     {
      "t": "Straccetti di pollo e cavolo saltati alla cinese",
      "casa": false
-    }
-   ]
-  },
-  {
-   "k": "salsicci",
-   "nome": "Salsiccia",
-   "reparto": "Carne e salumi",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pasta con zucca e salsiccia",
-     "casa": true
-    },
-    {
-     "t": "Salsiccia e cavolo cappuccio stufati",
-     "casa": true
     }
    ]
   },
@@ -276,18 +232,6 @@
    ]
   },
   {
-   "k": "pizzoccher",
-   "nome": "Pizzoccheri della Valtellina I.G.P.",
-   "reparto": "Pane, pasta e riso",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
-     "casa": true
-    }
-   ]
-  },
-  {
    "k": "trofi",
    "nome": "Trofie fresche",
    "reparto": "Pane, pasta e riso",
@@ -332,18 +276,6 @@
     {
      "t": "Churros con zucchero e cannella",
      "casa": false
-    }
-   ]
-  },
-  {
-   "k": "oliv",
-   "nome": "Olive",
-   "reparto": "Dispensa",
-   "lieve": false,
-   "piatti": [
-    {
-     "t": "Spaghetti con olive, acciughe e pomodoro",
-     "casa": true
     }
    ]
   },
@@ -457,9 +389,37 @@
    "manca": []
   },
   {
+   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Pollo al limone con piselli al burro",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Salsiccia e cavolo cappuccio stufati",
+   "casa": true,
+   "tipologia": "Secondi piatti",
+   "k": [],
+   "manca": []
+  },
+  {
    "t": "Schiacciata veloce alle zucchine",
    "casa": true,
    "tipologia": "Torte salate e schiacciate",
+   "k": [],
+   "manca": []
+  },
+  {
+   "t": "Spaghetti con olive, acciughe e pomodoro",
+   "casa": true,
+   "tipologia": "Primi piatti",
    "k": [],
    "manca": []
   },
@@ -508,6 +468,17 @@
    ]
   },
   {
+   "t": "Pasta con zucca e salsiccia",
+   "casa": true,
+   "tipologia": "Primi piatti",
+   "k": [
+    "zucc"
+   ],
+   "manca": [
+    "Zucca"
+   ]
+  },
+  {
    "t": "Pasta ricotta e limone",
    "casa": true,
    "tipologia": "Primi piatti",
@@ -516,28 +487,6 @@
    ],
    "manca": [
     "Ricotta"
-   ]
-  },
-  {
-   "t": "Pizzoccheri gratinati con cavolo cappuccio, patate e scamorza",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [
-    "pizzoccher"
-   ],
-   "manca": [
-    "Pizzoccheri della Valtellina I.G.P."
-   ]
-  },
-  {
-   "t": "Pollo al limone con piselli al burro",
-   "casa": true,
-   "tipologia": "Secondi piatti",
-   "k": [
-    "pett"
-   ],
-   "manca": [
-    "Petti di pollo"
    ]
   },
   {
@@ -563,28 +512,6 @@
    ]
   },
   {
-   "t": "Salsiccia e cavolo cappuccio stufati",
-   "casa": true,
-   "tipologia": "Secondi piatti",
-   "k": [
-    "salsicci"
-   ],
-   "manca": [
-    "Salsiccia"
-   ]
-  },
-  {
-   "t": "Spaghetti con olive, acciughe e pomodoro",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [
-    "oliv"
-   ],
-   "manca": [
-    "Olive"
-   ]
-  },
-  {
    "t": "Torta di carote con yogurt",
    "casa": true,
    "tipologia": "Dolci e torte",
@@ -606,19 +533,6 @@
    "manca": [
     "Avocado",
     "Yogurt bianco magro"
-   ]
-  },
-  {
-   "t": "Pasta con zucca e salsiccia",
-   "casa": true,
-   "tipologia": "Primi piatti",
-   "k": [
-    "salsicci",
-    "zucc"
-   ],
-   "manca": [
-    "Salsiccia",
-    "Zucca"
    ]
   },
   {
@@ -659,6 +573,13 @@
     "Michette piccole del panettiere",
     "Leerdammer a fette"
    ]
+  },
+  {
+   "t": "Pollo al limone con piselli e pancetta croccante",
+   "casa": false,
+   "tipologia": "Secondi piatti",
+   "k": [],
+   "manca": []
   },
   {
    "t": "Pomodorini e mozzarella con olio e scorza di limone",
@@ -715,6 +636,17 @@
    ]
   },
   {
+   "t": "Finocchio e arancia con bottarga",
+   "casa": false,
+   "tipologia": "Antipasti",
+   "k": [
+    "senap"
+   ],
+   "manca": [
+    "Senape"
+   ]
+  },
+  {
    "t": "Gamberi saltati con burro chiarificato, aglio e limone",
    "casa": false,
    "tipologia": "Antipasti",
@@ -745,17 +677,6 @@
    ],
    "manca": [
     "Ragù di una cliente di Stefania"
-   ]
-  },
-  {
-   "t": "Pollo al limone con piselli e pancetta croccante",
-   "casa": false,
-   "tipologia": "Secondi piatti",
-   "k": [
-    "pett"
-   ],
-   "manca": [
-    "Petti di pollo"
    ]
   },
   {
@@ -800,19 +721,6 @@
    ],
    "manca": [
     "Pollo"
-   ]
-  },
-  {
-   "t": "Finocchio e arancia con bottarga",
-   "casa": false,
-   "tipologia": "Antipasti",
-   "k": [
-    "finocchi",
-    "senap"
-   ],
-   "manca": [
-    "Finocchio",
-    "Senape"
    ]
   },
   {
